@@ -7,9 +7,13 @@ import HeroSection from "@/components/HeroSection.astro"
 import ProjectsSection from "@/components/ProjectsSection.astro"
 import SiteHeader from "@/components/SiteHeader.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import { FULL_NAME } from "@/lib/constants"
 import type { Locale } from "@/lib/i18n"
+import { getHeadlineRole } from "@/lib/profile-format"
 import { toProjectApps } from "@/lib/project-apps"
+import { getHomeStructuredData } from "@/lib/seo"
 import type { getHomeContent } from "@/lib/services/site-content"
+import { translations } from "@/lib/translations"
 
 interface Props {
   locale: Locale
@@ -19,15 +23,24 @@ interface Props {
 const HOME_POST_COUNT = 3
 
 const { locale, content } = Astro.props
+const { profile } = content
+const t = translations[locale]
 const apps = toProjectApps(content.projects)
+const role = profile.headline ? getHeadlineRole(profile.headline) : t["hero.role"]
 ---
 
-<BaseLayout locale={locale} path="/">
+<BaseLayout
+  locale={locale}
+  path="/"
+  title={`${FULL_NAME} | ${role}`}
+  description={`${FULL_NAME}, ${role}. ${t["hero.tagline"]}`}
+  structuredData={getHomeStructuredData(locale, profile, role)}
+>
   <SiteHeader locale={locale} path="/" />
   <main id="main">
-    <HeroSection locale={locale} profile={content.profile} apps={apps} />
-    <AboutSection locale={locale} profile={content.profile} />
-    <ExperienceSection locale={locale} experience={content.profile.experience} />
+    <HeroSection locale={locale} profile={profile} role={role} apps={apps} />
+    <AboutSection locale={locale} profile={profile} />
+    <ExperienceSection locale={locale} experience={profile.experience} />
     <ProjectsSection locale={locale} apps={apps} />
     <BlogSection locale={locale} posts={content.posts.slice(0, HOME_POST_COUNT)} />
   </main>

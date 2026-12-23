@@ -1,4 +1,5 @@
 export const SITE_URL = "https://www.djabari-dev.my.id"
+export const FULL_NAME = "Farhan Fadhilah Djabari"
 export const GITHUB_USERNAME = "farhanfdjabari"
 export const MEDIUM_USERNAME = "djabaridev"
 export const EMAIL_ADDRESS = "farhanf@djabari-dev.my.id"
