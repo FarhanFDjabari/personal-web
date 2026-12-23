@@ -88,10 +88,6 @@ export function getHeadlineRole(headline: string): string {
   return headline.split("|")[0].trim()
 }
 
-export function getFirstSentence(text: string): string {
-  return text.split(/(?<=[.!?])\s/)[0]
-}
-
 export function formatPeriod(locale: Locale, startDate?: string, endDate?: string | null): string {
   if (!startDate && !endDate) {
     return ""

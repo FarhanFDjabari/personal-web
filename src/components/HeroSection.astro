@@ -3,7 +3,7 @@ import Phone from "@/components/Phone.astro"
 import { LINKS } from "@/lib/constants"
 import type { Locale } from "@/lib/i18n"
 import type { PersonalProfile } from "@/lib/model/profile"
-import { getFirstSentence, getHeadlineRole } from "@/lib/profile-format"
+import { getHeadlineRole } from "@/lib/profile-format"
 import type { ProjectApp } from "@/lib/project-apps"
 import { translations } from "@/lib/translations"
 
@@ -34,7 +34,7 @@ const role = profile.headline ? getHeadlineRole(profile.headline) : t["hero.role
         {NAME_PARTS.map((part) => <span class="block">{part} </span>)}
       </h1>
       <p class="mt-6 text-xl font-bold leading-snug sm:text-2xl">{role}</p>
-      <p class="mt-2 max-w-md text-lg leading-relaxed text-band-muted">{getFirstSentence(profile.about)}</p>
+      <p class="mt-2 max-w-md text-lg leading-relaxed text-band-muted">{t["hero.tagline"]}</p>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         {
           apps.length > 0 ? (

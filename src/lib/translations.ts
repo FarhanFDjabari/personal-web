@@ -12,6 +12,7 @@ const en = {
   "header.theme": "Switch theme",
 
   "hero.role": "Mobile Developer",
+  "hero.tagline": "Crafting clean, efficient, and user-centric mobile experiences with Kotlin and Flutter.",
   "hero.openProject": "Open a project",
   "hero.resume": "Download resume",
 
@@ -63,6 +64,8 @@ const id: Record<TranslationKey, string> = {
   "header.theme": "Ganti tema",
 
   "hero.role": "Mobile Developer",
+  "hero.tagline":
+    "Membangun pengalaman mobile yang bersih, efisien, dan berpusat pada pengguna dengan Kotlin dan Flutter.",
   "hero.openProject": "Buka proyek",
   "hero.resume": "Unduh resume",
 
