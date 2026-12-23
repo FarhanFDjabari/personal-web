@@ -1,0 +1,61 @@
+---
+import type { Locale } from "@/lib/i18n"
+import type { PersonalProfile } from "@/lib/model/profile"
+import { formatMonth, formatPeriod } from "@/lib/profile-format"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  profile: PersonalProfile
+}
+
+const MAX_SKILLS = 14
+
+const { locale, profile } = Astro.props
+const t = translations[locale]
+---
+
+<section id="about" class="shell py-20 sm:py-28">
+  <h2 class="section-title">{t["about.title"]}</h2>
+  <div class="mt-10 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+    <div>
+      <p class="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">{profile.about}</p>
+      <p class="mt-6 text-sm text-muted-foreground">
+        {`${t["about.updated"]} ${formatMonth(locale, profile.updatedAt)}`}
+      </p>
+    </div>
+    <div class="space-y-10">
+      {
+        profile.skills.length > 0 && (
+          <div>
+            <h3 class="text-lg font-bold">{t["about.skills"]}</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {profile.skills.slice(0, MAX_SKILLS).map((skill) => (
+                <li class="rounded-full bg-muted px-3.5 py-1.5 text-[15px] font-medium">{skill}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        profile.education.length > 0 && (
+          <div>
+            <h3 class="text-lg font-bold">{t["about.education"]}</h3>
+            <ul class="mt-4 space-y-4">
+              {profile.education.map((item) => (
+                <li>
+                  <p class="font-semibold">{item.school}</p>
+                  <p class="text-muted-foreground">
+                    {[item.degree, item.field, formatPeriod(locale, item.startDate, item.endDate)]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

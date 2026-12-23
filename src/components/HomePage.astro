@@ -1,0 +1,35 @@
+---
+import AboutSection from "@/components/AboutSection.astro"
+import BlogSection from "@/components/BlogSection.astro"
+import ContactSection from "@/components/ContactSection.astro"
+import ExperienceSection from "@/components/ExperienceSection.astro"
+import HeroSection from "@/components/HeroSection.astro"
+import ProjectsSection from "@/components/ProjectsSection.astro"
+import SiteHeader from "@/components/SiteHeader.astro"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import type { Locale } from "@/lib/i18n"
+import { toProjectApps } from "@/lib/project-apps"
+import type { getHomeContent } from "@/lib/services/site-content"
+
+interface Props {
+  locale: Locale
+  content: Awaited<ReturnType<typeof getHomeContent>>
+}
+
+const HOME_POST_COUNT = 3
+
+const { locale, content } = Astro.props
+const apps = toProjectApps(content.projects)
+---
+
+<BaseLayout locale={locale} path="/">
+  <SiteHeader locale={locale} path="/" />
+  <main id="main">
+    <HeroSection locale={locale} profile={content.profile} apps={apps} />
+    <AboutSection locale={locale} profile={content.profile} />
+    <ExperienceSection locale={locale} experience={content.profile.experience} />
+    <ProjectsSection locale={locale} apps={apps} />
+    <BlogSection locale={locale} posts={content.posts.slice(0, HOME_POST_COUNT)} />
+  </main>
+  <ContactSection locale={locale} />
+</BaseLayout>

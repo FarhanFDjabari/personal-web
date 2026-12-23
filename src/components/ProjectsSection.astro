@@ -1,0 +1,108 @@
+---
+import Icon from "@/components/Icon.astro"
+import { LINKS } from "@/lib/constants"
+import type { Locale } from "@/lib/i18n"
+import type { ProjectApp } from "@/lib/project-apps"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  apps: ProjectApp[]
+}
+
+// Repeating wide/narrow rhythm on a six-column grid, so any number of pins fills complete rows.
+const CARD_SPANS = ["md:col-span-4", "md:col-span-2", "md:col-span-2", "md:col-span-4", "md:col-span-3", "md:col-span-3"]
+const FULL_ROW = "md:col-span-6"
+const LANGUAGE_OPACITIES = [1, 0.6, 0.35, 0.2]
+
+const { locale, apps } = Astro.props
+const t = translations[locale]
+
+const getSpan = (index: number) => {
+  const isAloneInRow = index === apps.length - 1 && index % 2 === 0
+  return isAloneInRow ? FULL_ROW : CARD_SPANS[index % CARD_SPANS.length]
+}
+---
+
+<section id="projects" class="shell py-20 sm:py-28">
+  <h2 class="section-title">{t["projects.title"]}</h2>
+  <p class="mt-4 max-w-xl text-lg text-muted-foreground">
+    {t[apps.length > 0 ? "projects.subtitle" : "projects.empty"]}
+  </p>
+  {
+    apps.length === 0 && (
+      <a
+        href={LINKS.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-block py-2 font-bold text-primary underline underline-offset-4"
+      >
+        {t["project.github"]}
+      </a>
+    )
+  }
+  <ul class="mt-12 grid gap-4 md:grid-cols-6">
+    {
+      apps.map((app, index) => (
+        <li class:list={["rise", getSpan(index)]}>
+          <article
+            class="press relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[28px] p-6 text-white sm:p-7"
+            style={{ backgroundColor: app.color }}
+          >
+            {app.iconPath && <Icon path={app.iconPath} class="absolute -right-8 -top-8 h-48 w-48 opacity-20" />}
+            <h3 class="mt-auto pt-24 text-2xl font-extrabold leading-tight [overflow-wrap:anywhere] sm:text-3xl">
+              <a
+                href={app.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="after:absolute after:inset-0 after:rounded-[28px]"
+              >
+                {app.title}
+              </a>
+            </h3>
+            <p class="mt-2 line-clamp-3 max-w-lg leading-relaxed">{app.description}</p>
+            {app.languages.length > 0 && (
+              <>
+                <div aria-hidden="true" class="grow-right mt-5 flex h-2 gap-1">
+                  {app.languages.map((language, position) => (
+                    <span
+                      class="min-w-2 rounded-full bg-white"
+                      style={{
+                        flex: language.percent,
+                        opacity: LANGUAGE_OPACITIES[Math.min(position, LANGUAGE_OPACITIES.length - 1)],
+                      }}
+                    />
+                  ))}
+                </div>
+                <p class="mt-2.5 text-[15px] font-semibold">
+                  {app.languages
+                    .map((language) => `${language.name ?? t["phone.other"]} ${language.percent}%`)
+                    .join(", ")}
+                </p>
+              </>
+            )}
+            {(app.stars > 0 || app.liveUrl) && (
+              <p class="mt-3 flex items-center gap-5 text-[15px] font-semibold">
+                {app.stars > 0 && (
+                  <span>
+                    {app.stars} {t[app.stars === 1 ? "project.star" : "project.stars"]}
+                  </span>
+                )}
+                {app.liveUrl && (
+                  <a
+                    href={app.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="relative z-10 py-1 underline underline-offset-4"
+                  >
+                    {t["project.live"]}
+                  </a>
+                )}
+              </p>
+            )}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</section>

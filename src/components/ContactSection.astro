@@ -1,0 +1,49 @@
+---
+import { EMAIL_ADDRESS, LINKS } from "@/lib/constants"
+import type { Locale } from "@/lib/i18n"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = translations[locale]
+const links = [
+  { href: LINKS.github, label: "GitHub" },
+  { href: LINKS.linkedin, label: "LinkedIn" },
+  { href: LINKS.medium, label: "Medium" },
+  { href: LINKS.resume, label: t["hero.resume"] },
+]
+---
+
+<footer id="contact" class="relative overflow-clip border-t border-band-deep bg-band text-band-foreground">
+  <div aria-hidden="true" class="absolute -left-40 top-24 h-[560px] w-[560px] rounded-full bg-band-deep"></div>
+  <div class="shell relative py-20 sm:py-28">
+    <h2 class="section-title">{t["contact.title"]}</h2>
+    <p class="mt-4 max-w-xl text-lg text-band-muted">{t["contact.subtitle"]}</p>
+    <a
+      href={LINKS.email}
+      class="mt-10 block w-fit max-w-full text-[clamp(1.35rem,4.6vw,3.5rem)] font-extrabold leading-tight tracking-tight underline decoration-2 underline-offset-8 [overflow-wrap:anywhere]"
+    >
+      {EMAIL_ADDRESS}
+    </a>
+    <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-2 text-lg font-semibold">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block py-2 underline-offset-8 hover:underline"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-16 text-sm text-band-muted">© {new Date().getFullYear()} FarhanFDjabari</p>
+  </div>
+</footer>

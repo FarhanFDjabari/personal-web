@@ -1,56 +1,43 @@
 # Personal Portfolio Website
 
-A modern, responsive personal portfolio website built with Next.js, featuring dynamic content integration with GitHub and Medium APIs, internationalization support, and a beautiful dark/light theme toggle.
+A modern, responsive personal portfolio website built with Astro, featuring dynamic content integration with GitHub and Medium APIs, internationalization support, and a beautiful dark/light theme toggle.
 
 ## 🚀 Features
 
-- **Modern Design**: Clean, professional UI built with Tailwind CSS and focused shadcn/ui components
+- **Interactive Phone**: Pinned GitHub repositories appear as apps on a phone in the hero, each generated from the repository's own data
 - **Dynamic Content**: Automatically fetches and displays GitHub repositories, Medium blog posts, and imported profile data
 - **Private LinkedIn Import**: Upload a LinkedIn data export ZIP from a password-protected admin page
-- **Internationalization**: Multi-language support with easy language switching
+- **Internationalization**: English at `/` and Indonesian at `/id`, both cached as ready-made HTML
 - **Theme Support**: Dark/light mode toggle with system preference detection
 - **Responsive**: Fully responsive design that works on all devices
-- **Performance**: Optimized with Next.js 15 for fast loading and great user experience
-- **Animations**: Smooth animations and interactive elements for enhanced UX
+- **Performance**: Cached HTML pages with about 3 KB of JavaScript that refresh their GitHub and Medium content every hour
+- **Animations**: CSS and browser-native motion that respects reduced-motion settings
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Astro 7 on Vercel, with Incremental Static Regeneration
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **UI Components**: Focused shadcn/ui components with Radix primitives
-- **State Management**: React Hooks
 - **API Integration**: GitHub API, Medium API
-- **Icons**: Lucide React
-- **Animations**: Framer Motion capabilities via Tailwind
 - **Package Manager**: pnpm
 
 ## 📁 Project Structure
 
 ```plaintext
-├── app/                    # Next.js app directory
-│   ├── api/               # API routes
-│   │   ├── admin/         # Private import API routes
-│   │   ├── github/        # GitHub API integration
-│   │   └── medium/        # Medium API integration
-│   ├── blog/              # Blog pages
-│   ├── globals.css        # Global styles
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Home page
-├── components/            # React components
-│   ├── ui/                # shadcn/ui components
-│   ├── profile-section.tsx # About and experience display
-│   ├── hero-section.tsx   # Hero section component
-│   ├── projects-section.tsx # Projects display
-│   ├── blog-section.tsx   # Blog posts display
-│   └── ...                # Other components
-├── hooks/                 # Custom React hooks
-├── lib/                   # Utility functions and constants
-│   ├── services/          # API service functions
-│   ├── model/             # Type definitions
-│   ├── translations.ts    # i18n translations
-│   └── utils.ts           # Helper utilities
-└── public/                # Static assets
+├── src/
+│   ├── pages/             # English pages, Indonesian pages in id/, admin page and API routes
+│   ├── layouts/           # HTML document, metadata and theme setup
+│   ├── components/        # Page sections, header and phone
+│   ├── scripts/           # Browser code for the phone, header and admin page
+│   ├── styles/            # Theme colors and motion
+│   └── lib/
+│       ├── project-apps.ts    # Turns repositories into apps (color, icon, languages)
+│       ├── services/          # GitHub, Medium and profile data, stored content, page rebuilds
+│       ├── model/             # Type definitions
+│       └── translations.ts    # Interface text in both languages
+├── data/                  # Profile used when no imported profile is stored
+├── tests/
+└── public/
 ```
 
 ## Private LinkedIn Import
@@ -59,18 +46,24 @@ The admin import page is available at `/admin/linkedin-import`. Upload the ZIP f
 
 For Vercel, configure these environment variables:
 
-- `LINKEDIN_IMPORT_PASSWORD` - password required by the private upload page.
+- `LINKEDIN_IMPORT_PASSWORD` - password required by the private upload page. Use a long random value, and redeploy after changing it.
 - `BLOB_READ_WRITE_TOKEN` - Vercel Blob read/write token for the connected Blob store.
 - `PROFILE_DATA_URL` - optional raw JSON URL if profile data should be read from a different source.
 
 On Vercel, uploaded data is persisted as `profile/profile.json` in Vercel Blob. Local development falls back to writing `data/profile.json` directly when `BLOB_READ_WRITE_TOKEN` is not set.
 
+## Content Updates
+
+Pinned repositories and Medium posts refresh every hour. To load them immediately, use **Refresh now** on `/admin/linkedin-import`. If GitHub or Medium is unavailable, the site keeps showing the last content it loaded.
+
+Set `GITHUB_TOKEN` to raise GitHub's rate limit and enable the fallback source for pinned repositories.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18.17 or later
-- pnpm (recommended) or npm
+- Node.js 22.23.4 or later (`nvm use` selects the version in `.nvmrc`)
+- pnpm
 
 ### Installation
 
@@ -99,8 +92,9 @@ pnpm dev
 
 - `pnpm dev` - Start development server
 - `pnpm build` - Build for production
-- `pnpm start` - Start production server
+- `pnpm check` - Check types
 - `pnpm test` - Run unit tests
+- `pnpm audit:a11y` - Check accessibility of the running site
 
 ## 🎨 Theme Customization
 
@@ -122,9 +116,8 @@ Built with mobile-first approach:
 
 ## 🔍 SEO & Performance
 
-- Server-side rendering with Next.js
-- Optimized images with Next.js Image component
-- Meta tags and structured data
+- Complete HTML from the server, readable without JavaScript
+- Meta tags and language alternates
 - Performance monitoring ready
 
 ## 📄 License
@@ -133,4 +126,4 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-Built with ❤️ using Next.js and TypeScript
+Built with ❤️ using Astro and TypeScript
