@@ -1,0 +1,28 @@
+---
+import PostList from "@/components/PostList.astro"
+import { LINKS } from "@/lib/constants"
+import { localePath, type Locale } from "@/lib/i18n"
+import type { BlogPost } from "@/lib/model/blog-post"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  posts: BlogPost[]
+}
+
+const { locale, posts } = Astro.props
+const t = translations[locale]
+const link = "inline-block py-2 font-bold text-primary underline underline-offset-4"
+---
+
+<section id="blog" class="shell pb-20 sm:pb-28">
+  <h2 class="section-title">{t["blog.title"]}</h2>
+  <p class="mb-10 mt-4 max-w-xl text-lg text-muted-foreground">
+    {t[posts.length > 0 ? "blog.subtitle" : "blog.empty"]}
+  </p>
+  {posts.length > 0 && <PostList locale={locale} posts={posts} headingLevel="h3" />}
+  <p class="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+    {posts.length > 0 && <a href={localePath(locale, "/blog")} class={link}>{t["blog.viewAll"]}</a>}
+    <a href={LINKS.medium} target="_blank" rel="noopener noreferrer" class={link}>{t["blog.medium"]}</a>
+  </p>
+</section>

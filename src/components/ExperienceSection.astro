@@ -1,0 +1,85 @@
+---
+import Icon from "@/components/Icon.astro"
+import RoleHeading from "@/components/RoleHeading.astro"
+import { LINKS } from "@/lib/constants"
+import type { Locale } from "@/lib/i18n"
+import type { ProfileExperience } from "@/lib/model/profile"
+import { parseSummaryBlocks, sortExperience } from "@/lib/profile-format"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  experience: ProfileExperience[]
+}
+
+const RECENT_ROLE_COUNT = 2
+
+const { locale, experience } = Astro.props
+const t = translations[locale]
+const roles = sortExperience(experience).slice(0, RECENT_ROLE_COUNT)
+const firstWithSummary = roles.find((role) => role.summary)
+---
+
+<section id="experience" class="bg-muted py-20 sm:py-28">
+  <div class="shell">
+    <h2 class="section-title">{t["experience.title"]}</h2>
+    {roles.length === 0 && <p class="mt-8 text-lg text-muted-foreground">{t["experience.empty"]}</p>}
+    <ol class="relative mt-12">
+      <span aria-hidden="true" class="draw-down absolute bottom-0 left-[7px] top-3 w-0.5 bg-primary"></span>
+      {
+        roles.map((role) => (
+          <li class="relative pb-4 pl-10 sm:pl-14">
+            <span
+              aria-hidden="true"
+              class:list={[
+                "absolute left-0 top-6 h-4 w-4 rounded-full border-[3px] border-primary",
+                role.endDate ? "bg-muted" : "bg-primary",
+              ]}
+            />
+            {role.summary ? (
+              <details open={role === firstWithSummary} class="group">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-4">
+                  <RoleHeading locale={locale} role={role} />
+                  <Icon
+                    name="chevronDown"
+                    class="mt-1 h-6 w-6 flex-none text-primary transition-transform duration-200 group-open:rotate-180"
+                  />
+                </summary>
+                <div class="max-w-3xl space-y-3 pb-6 pr-12 leading-relaxed">
+                  {parseSummaryBlocks(role.summary).map((block) =>
+                    block.type === "list" ? (
+                      <ul class="ml-5 list-disc space-y-2 marker:text-primary">
+                        {block.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{block.text}</p>
+                    ),
+                  )}
+                </div>
+              </details>
+            ) : (
+              <div class="py-4">
+                <RoleHeading locale={locale} role={role} />
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    {
+      experience.length > roles.length && (
+        <a
+          href={LINKS.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="press mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-background"
+        >
+          {t["experience.viewAll"]}
+          <Icon name="arrowUpRight" class="h-5 w-5" />
+        </a>
+      )
+    }
+  </div>
+</section>

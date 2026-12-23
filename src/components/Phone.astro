@@ -1,0 +1,77 @@
+---
+import Icon from "@/components/Icon.astro"
+import PhoneApp from "@/components/PhoneApp.astro"
+import type { Locale } from "@/lib/i18n"
+import type { ProjectApp } from "@/lib/project-apps"
+
+interface Props {
+  locale: Locale
+  apps: ProjectApp[]
+  location?: string
+}
+
+const ICON_STAGGER_SECONDS = 0.06
+
+const { locale, apps, location } = Astro.props
+---
+
+<div class="mx-auto flex-none [perspective:1100px]">
+  <div
+    data-phone
+    class="h-[632px] w-[304px] scroll-my-20 rounded-[50px] bg-[#0a0d18] p-[9px] shadow-[inset_0_0_0_2px_#4b5474,inset_0_0_0_4px_#161b2e,20px_30px_0_rgb(4_9_40/0.28)] transition-transform duration-200 ease-out"
+  >
+    <div class="relative h-full overflow-hidden rounded-[41px]">
+      <div data-phone-home class="absolute inset-0">
+        <svg aria-hidden="true" viewBox="0 0 286 614" class="absolute inset-0 h-full w-full">
+          <defs>
+            <linearGradient id="phone-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="hsl(var(--phone-sky-top))"></stop>
+              <stop offset="1" stop-color="hsl(var(--phone-sky-bottom))"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="286" height="400" fill="url(#phone-sky)"></rect>
+          <circle cx="204" cy="236" r="58" fill="hsl(var(--phone-orb))"></circle>
+          <path d="M0 290C50 236 96 238 140 276S232 300 286 246V614H0Z" fill="hsl(var(--phone-far))"></path>
+          <path d="M0 326C70 290 120 338 176 322S250 292 286 312V614H0Z" fill="hsl(var(--phone-mid))"></path>
+          <path d="M0 372C64 344 128 384 190 366S260 352 286 362V614H0Z" fill="hsl(var(--phone-near))"></path>
+        </svg>
+        <div class="absolute inset-x-5 top-14 text-[hsl(var(--phone-clock))]">
+          <p data-clock class="h-[62px] text-[62px] font-extrabold leading-none tracking-tighter tabular-nums"></p>
+          {location && <p class="mt-1.5 text-[15px] font-semibold leading-tight">{location}</p>}
+        </div>
+        <ul class="absolute inset-x-1.5 top-[386px] grid grid-cols-3 gap-y-4 text-white">
+          {
+            apps.map((app, index) => (
+              <li class="min-w-0">
+                <button
+                  type="button"
+                  data-open-app
+                  class="press flex w-full flex-col items-center gap-1.5 text-xs font-semibold"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="phone-icon grid h-[62px] w-[62px] place-items-center rounded-[20px] text-2xl font-extrabold shadow-[inset_0_1.5px_0_rgb(255_255_255/0.35)]"
+                    style={{ backgroundColor: app.color, animationDelay: `${index * ICON_STAGGER_SECONDS}s` }}
+                  >
+                    {app.iconPath ? <Icon path={app.iconPath} class="h-8 w-8" /> : app.initials}
+                  </span>
+                  <span class="max-w-full truncate px-0.5">{app.title}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {apps.map((app, index) => <PhoneApp locale={locale} app={app} index={index} />)}
+      <div
+        aria-hidden="true"
+        class="absolute left-1/2 top-3.5 h-[18px] w-[18px] -translate-x-1/2 rounded-full bg-[#05070f] shadow-[inset_0_0_0_5px_#05070f,inset_0_0_0_7px_#26304f]"
+      >
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "@/scripts/phone"
+</script>

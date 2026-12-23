@@ -1,0 +1,23 @@
+---
+import type { Locale } from "@/lib/i18n"
+import type { ProfileExperience } from "@/lib/model/profile"
+import { formatPeriod } from "@/lib/profile-format"
+
+interface Props {
+  locale: Locale
+  role: ProfileExperience
+}
+
+const { locale, role } = Astro.props
+---
+
+<div class="grid flex-1 gap-x-8 gap-y-1 md:grid-cols-[1fr_15rem]">
+  <div>
+    <h3 class="text-xl font-bold leading-snug sm:text-2xl">{role.role}</h3>
+    <p class="text-lg font-medium text-primary">{role.company}</p>
+  </div>
+  <p class="text-muted-foreground md:pt-1 md:text-right">
+    {formatPeriod(locale, role.startDate, role.endDate)}
+    {role.location && <span class="block">{role.location}</span>}
+  </p>
+</div>

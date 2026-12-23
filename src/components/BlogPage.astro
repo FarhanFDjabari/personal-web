@@ -1,0 +1,37 @@
+---
+import ContactSection from "@/components/ContactSection.astro"
+import PostList from "@/components/PostList.astro"
+import SiteHeader from "@/components/SiteHeader.astro"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { LINKS } from "@/lib/constants"
+import type { Locale } from "@/lib/i18n"
+import type { BlogPost } from "@/lib/model/blog-post"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  posts: BlogPost[]
+}
+
+const { locale, posts } = Astro.props
+const t = translations[locale]
+---
+
+<BaseLayout locale={locale} path="/blog">
+  <SiteHeader locale={locale} path="/blog" />
+  <main id="main">
+    <div class="bg-band pb-16 pt-12 text-band-foreground sm:pb-20 sm:pt-16">
+      <div class="shell">
+        <h1 class="text-5xl font-black leading-none tracking-tighter sm:text-7xl">{t["blog.title"]}</h1>
+        <p class="mt-5 max-w-xl text-lg text-band-muted">{t[posts.length > 0 ? "blog.subtitle" : "blog.empty"]}</p>
+        <a href={LINKS.medium} target="_blank" rel="noopener noreferrer" class="button press mt-8">
+          {t["blog.medium"]}
+        </a>
+      </div>
+    </div>
+    <div class="shell py-16 sm:py-20">
+      <PostList locale={locale} posts={posts} headingLevel="h2" />
+    </div>
+  </main>
+  <ContactSection locale={locale} />
+</BaseLayout>

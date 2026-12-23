@@ -3,12 +3,12 @@
 # dependencies
 /node_modules
 
-# next.js
-/.next/
-/out/
+# astro
+/.astro/
+/dist/
 
-# production
-/build
+# next.js (left over from before the move to Astro)
+/.next/
 
 # debug
 npm-debug.log*
@@ -28,4 +28,3 @@ yarn.lock
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts

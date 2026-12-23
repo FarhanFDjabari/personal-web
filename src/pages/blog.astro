@@ -1,0 +1,15 @@
+---
+import BlogPage from "@/components/BlogPage.astro"
+import { getPosts } from "@/lib/services/site-content"
+
+export const prerender = false
+
+const posts = await getPosts()
+
+// Vercel never caches a 503, so visitors get the page while the next request retries the missing source.
+if (!posts.isComplete) {
+  Astro.response.status = 503
+}
+---
+
+<BlogPage locale="en" posts={posts.value} />

@@ -1,0 +1,62 @@
+---
+import Phone from "@/components/Phone.astro"
+import { LINKS } from "@/lib/constants"
+import type { Locale } from "@/lib/i18n"
+import type { PersonalProfile } from "@/lib/model/profile"
+import { getFirstSentence, getHeadlineRole } from "@/lib/profile-format"
+import type { ProjectApp } from "@/lib/project-apps"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  profile: PersonalProfile
+  apps: ProjectApp[]
+}
+
+const NAME_PARTS = ["Farhan", "Fadhilah", "Djabari"]
+
+const { locale, profile, apps } = Astro.props
+const t = translations[locale]
+const role = profile.headline ? getHeadlineRole(profile.headline) : t["hero.role"]
+---
+
+<section class="relative overflow-clip bg-band text-band-foreground">
+  <div
+    aria-hidden="true"
+    class="absolute -right-32 top-1/2 h-[700px] w-[700px] -translate-y-1/2 rounded-full bg-band-deep"
+  >
+  </div>
+  <div
+    class="shell relative flex flex-wrap items-center justify-between gap-x-10 gap-y-12 pb-20 pt-6 lg:gap-x-20"
+  >
+    <div class="min-w-0 flex-[1_1_280px]">
+      <h1 class="text-[clamp(3rem,8vw,6.25rem)] font-black leading-[0.94] tracking-tighter">
+        {NAME_PARTS.map((part) => <span class="block">{part} </span>)}
+      </h1>
+      <p class="mt-6 text-xl font-bold leading-snug sm:text-2xl">{role}</p>
+      <p class="mt-2 max-w-md text-lg leading-relaxed text-band-muted">{getFirstSentence(profile.about)}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {
+          apps.length > 0 ? (
+            <button type="button" data-open-next class="button press">
+              {t["hero.openProject"]}
+            </button>
+          ) : (
+            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" class="button press">
+              {t["project.github"]}
+            </a>
+          )
+        }
+        <a
+          href={LINKS.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-3 font-semibold underline underline-offset-4"
+        >
+          {t["hero.resume"]}
+        </a>
+      </div>
+    </div>
+    <Phone locale={locale} apps={apps} location={profile.location} />
+  </div>
+</section>

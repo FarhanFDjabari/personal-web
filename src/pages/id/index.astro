@@ -1,0 +1,15 @@
+---
+import HomePage from "@/components/HomePage.astro"
+import { getHomeContent } from "@/lib/services/site-content"
+
+export const prerender = false
+
+const content = await getHomeContent()
+
+// Vercel never caches a 503, so visitors get the page while the next request retries the missing source.
+if (!content.isComplete) {
+  Astro.response.status = 503
+}
+---
+
+<HomePage locale="id" content={content} />

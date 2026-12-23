@@ -4,6 +4,8 @@ import { chromium } from "playwright"
 const BASE_URL = process.env.A11Y_BASE_URL || "http://localhost:3000"
 const pages = [
   { name: "Home", path: "/" },
+  { name: "Home (Indonesian)", path: "/id" },
+  { name: "Blog", path: "/blog" },
   { name: "LinkedIn Import", path: "/admin/linkedin-import" },
 ]
 

@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+
+const field = "w-full rounded-lg border bg-background px-3 py-2"
+const submit =
+  "min-h-12 w-full rounded-full bg-foreground px-6 font-bold text-background disabled:opacity-60"
+---
+
+<BaseLayout locale="en">
+  <main id="main" class="px-4 py-20">
+    <div class="mx-auto max-w-xl space-y-8">
+      <div class="space-y-3">
+        <h1 class="text-3xl font-bold">LinkedIn Data Import</h1>
+        <p class="text-muted-foreground">
+          Upload the ZIP file from LinkedIn's data export. The site will parse experience, education, skills, and
+          profile summary, then update the public profile data only when the parsed content changes.
+        </p>
+      </div>
+
+      <form data-form="import" method="post" class="space-y-5 rounded-3xl bg-muted p-6">
+        <div class="space-y-2">
+          <label for="password" class="text-sm font-medium">Import password</label>
+          <input id="password" name="password" type="password" class={field} required />
+        </div>
+        <div class="space-y-2">
+          <label for="archive" class="text-sm font-medium">LinkedIn export ZIP</label>
+          <input id="archive" name="archive" type="file" accept=".zip,application/zip" class={field} required />
+        </div>
+        <button type="submit" class={submit}>Import LinkedIn Export</button>
+      </form>
+
+      <form data-form="refresh" method="post" class="space-y-5 rounded-3xl bg-muted p-6">
+        <div class="space-y-2">
+          <h2 class="text-xl font-bold">Refresh projects and posts</h2>
+          <p class="text-muted-foreground">GitHub pins and Medium posts update every hour. Use this to load them now.</p>
+        </div>
+        <div class="space-y-2">
+          <label for="refresh-password" class="text-sm font-medium">Import password</label>
+          <input id="refresh-password" name="password" type="password" class={field} required />
+        </div>
+        <button type="submit" class={submit}>Refresh now</button>
+      </form>
+
+      <p data-message role="status" class="whitespace-pre-line rounded-2xl bg-muted p-4 font-medium empty:hidden"></p>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import "@/scripts/admin"
+</script>
