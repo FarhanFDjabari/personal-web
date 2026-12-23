@@ -2,29 +2,26 @@
 import { Font } from "astro:assets"
 import Analytics from "@vercel/analytics/astro"
 import SpeedInsights from "@vercel/speed-insights/astro"
-import { localePath, type Locale } from "@/lib/i18n"
+import { FULL_NAME } from "@/lib/constants"
+import { localePath, type Locale, type PagePath } from "@/lib/i18n"
+import { absoluteUrl, getAlternates, toJsonLd } from "@/lib/seo"
 import "@/styles/global.css"
 
 interface Props {
   locale: Locale
-  /** Path of the English page. Leave out for pages that exist in one language only. */
-  path?: "/" | "/blog"
+  title: string
+  description?: string
+  /** Path of the English page. Leave out for pages search engines should not list. */
+  path?: PagePath
+  structuredData?: object
 }
 
-const TITLE = "FarhanFDjabari | Mobile Developer"
-const DESCRIPTIONS: Record<Locale, string> = {
-  en: "Portfolio of Farhan Fadhilah Djabari, a mobile developer specializing in Kotlin, Flutter, Android, and iOS applications.",
-  id: "Portofolio Farhan Fadhilah Djabari, mobile developer yang berfokus pada aplikasi Kotlin, Flutter, Android, dan iOS.",
-}
 // Loads a page's HTML when a visitor is about to click its link.
 const SPECULATION_RULES = JSON.stringify({
   prefetch: [{ where: { href_matches: ["/", "/blog", "/id", "/id/blog"] }, eagerness: "moderate" }],
 })
 
-const { locale, path } = Astro.props
-const description = DESCRIPTIONS[locale]
-const absolute = (value: string) => new URL(value, Astro.site).href
-const image = absolute("/opengraph-image.png")
+const { locale, title, description, path, structuredData } = Astro.props
 ---
 
 <!doctype html>
@@ -51,38 +48,39 @@ const image = absolute("/opengraph-image.png")
         if (theme === "dark" || (theme !== "light" && prefersDark)) document.documentElement.classList.add("dark")
       } catch {}
     </script>
-    <title>{TITLE}</title>
-    <meta name="description" content={description} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#2145f0" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b1c" />
     <Font cssVariable="--font-roboto-flex" preload />
     {
       path ? (
         <>
-          <link rel="canonical" href={absolute(localePath(locale, path))} />
-          <link rel="alternate" hreflang="en" href={absolute(localePath("en", path))} />
-          <link rel="alternate" hreflang="id" href={absolute(localePath("id", path))} />
-          <link rel="alternate" hreflang="x-default" href={absolute(path)} />
+          <link rel="canonical" href={absoluteUrl(localePath(locale, path))} />
+          {getAlternates(path).map(({ hreflang, href }) => (
+            <link rel="alternate" hreflang={hreflang} href={href} />
+          ))}
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={FULL_NAME} />
+          <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
+          <meta property="og:url" content={absoluteUrl(localePath(locale, path))} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={absoluteUrl("/opengraph-image.png")} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content="Farhan Fadhilah Djabari mobile developer portfolio" />
+          <meta name="twitter:card" content="summary_large_image" />
         </>
       ) : (
         <meta name="robots" content="noindex" />
       )
     }
+    {structuredData && <script is:inline type="application/ld+json" set:html={toJsonLd(structuredData)} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FarhanFDjabari Portfolio" />
-    <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
-    <meta property="og:url" content={absolute(localePath(locale, path ?? "/"))} />
-    <meta property="og:title" content={TITLE} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Farhan Fadhilah Djabari mobile developer portfolio" />
-    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="speculationrules" set:html={SPECULATION_RULES} />
   </head>
   <body>

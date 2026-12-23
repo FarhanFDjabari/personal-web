@@ -3,7 +3,7 @@ import ContactSection from "@/components/ContactSection.astro"
 import PostList from "@/components/PostList.astro"
 import SiteHeader from "@/components/SiteHeader.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { LINKS } from "@/lib/constants"
+import { FULL_NAME, LINKS } from "@/lib/constants"
 import type { Locale } from "@/lib/i18n"
 import type { BlogPost } from "@/lib/model/blog-post"
 import { translations } from "@/lib/translations"
@@ -17,7 +17,12 @@ const { locale, posts } = Astro.props
 const t = translations[locale]
 ---
 
-<BaseLayout locale={locale} path="/blog">
+<BaseLayout
+  locale={locale}
+  path="/blog"
+  title={`${t["blog.pageTitle"]} | ${FULL_NAME}`}
+  description={t["blog.subtitle"]}
+>
   <SiteHeader locale={locale} path="/blog" />
   <main id="main">
     <div class="bg-band pb-16 pt-12 text-band-foreground sm:pb-20 sm:pt-16">

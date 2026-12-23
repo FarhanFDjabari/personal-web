@@ -1,8 +1,8 @@
 import { getRevalidateToken } from "@/lib/admin-auth"
 import { SITE_URL } from "@/lib/constants"
-import { locales, localePath } from "@/lib/i18n"
+import { locales, localePath, pagePaths } from "@/lib/i18n"
 
-const CACHED_PAGES = locales.flatMap((locale) => [localePath(locale, "/"), localePath(locale, "/blog")])
+const CACHED_PAGES = locales.flatMap((locale) => pagePaths.map((path) => localePath(locale, path)))
 
 /** Rebuilds the pages Vercel has cached. Only Vercel caches pages, so this does nothing elsewhere. */
 export async function rebuildCachedPages(): Promise<void> {

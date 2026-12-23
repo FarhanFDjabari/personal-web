@@ -117,7 +117,8 @@ Built with mobile-first approach:
 ## 🔍 SEO & Performance
 
 - Complete HTML from the server, readable without JavaScript
-- Meta tags and language alternates
+- Titles, descriptions and language alternates for each page
+- `/sitemap.xml`, `/robots.txt` and structured data built from the imported profile
 - Performance monitoring ready
 
 ## 📄 License

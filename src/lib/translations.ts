@@ -40,6 +40,7 @@ const en = {
   "projects.empty": "My projects are on GitHub.",
 
   "blog.title": "Writing",
+  "blog.pageTitle": "Mobile Development Articles",
   "blog.subtitle": "Notes and tutorials on mobile development, published on Medium.",
   "blog.minRead": "min read",
   "blog.viewAll": "View all articles",
@@ -93,6 +94,7 @@ const id: Record<TranslationKey, string> = {
   "projects.empty": "Proyek saya ada di GitHub.",
 
   "blog.title": "Tulisan",
+  "blog.pageTitle": "Artikel Pengembangan Mobile",
   "blog.subtitle": "Catatan dan tutorial tentang pengembangan mobile, terbit di Medium.",
   "blog.minRead": "menit baca",
   "blog.viewAll": "Lihat semua artikel",
