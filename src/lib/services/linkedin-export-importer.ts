@@ -3,7 +3,7 @@ import type { PersonalProfile, ProfileEducation, ProfileExperience } from "@/lib
 
 const MAX_ENTRY_BYTES = 20 * 1024 * 1024
 
-interface ZipEntry {
+export interface ZipEntry {
   name: string
   data: Buffer
 }
@@ -73,7 +73,7 @@ export function parseLinkedInExport(buffer: Buffer): PersonalProfile {
   }
 }
 
-function readZipEntries(buffer: Buffer): ZipEntry[] {
+export function readZipEntries(buffer: Buffer): ZipEntry[] {
   const entries: ZipEntry[] = []
   const endOffset = findEndOfCentralDirectory(buffer)
   const centralDirectoryOffset = buffer.readUInt32LE(endOffset + 16)

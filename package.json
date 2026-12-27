@@ -16,6 +16,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "add-app-pages": "tsx scripts/add-app-pages.ts",
     "audit:a11y": "node scripts/a11y-audit.mjs",
     "test": "tsx --test tests/**/*.test.ts"
   },

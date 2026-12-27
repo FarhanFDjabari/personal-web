@@ -58,6 +58,20 @@ Pinned repositories and Medium posts refresh every hour. To load them immediatel
 
 Set `GITHUB_TOKEN` to raise GitHub's rate limit and enable the fallback source for pinned repositories.
 
+## App Pages
+
+The home page and privacy policy of an app are plain HTML and CSS files in `public/<app>/`, so the site's analytics never reach them. Add or update them from a ZIP file:
+
+```bash
+pnpm add-app-pages ~/Downloads/my-app-pages.zip
+```
+
+The ZIP contains one folder named after the address, such as `my-app/` for `/my-app/`, and optionally `app-pages/` with the styles and fonts that all apps share. The app folder needs `index.html` and `privacy/index.html`, both with `<base href="/my-app/">`.
+
+The command rejects scripts, forms, files from other sites and broken links. It then commits the pages to a new branch from `main`, shows the changes and asks before it pushes and opens a pull request. Opening the pull request needs the [GitHub CLI](https://cli.github.com).
+
+The app folder is replaced as a whole. Files in `app-pages/` are only added or overwritten.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -94,6 +108,7 @@ pnpm dev
 - `pnpm build` - Build for production
 - `pnpm check` - Check types
 - `pnpm test` - Run unit tests
+- `pnpm add-app-pages <zip>` - Add or update the pages of an app
 - `pnpm audit:a11y` - Check accessibility of the running site
 
 ## 🎨 Theme Customization
