@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The folder of this app. All links start from it. -->
+<base href="/expense-tracker/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy of Expense Tracker</title>
+<meta name="description" content="What the Android app Expense Tracker does with your data, including the data in your Google Drive.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../app-pages/style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="policy narrow">
+  <a class="back" href="./"><img src="icon.svg" alt="" width="32" height="32">Expense Tracker</a>
+  <h1>Privacy policy</h1>
+  <p class="muted">For the Android app Expense Tracker (<span translate="no">dev.djabari.growingexpensetracker</span>). In effect since December 27, 2026.</p>
+
+  <div class="short">
+    <p>Your records stay on your phone. The app has no accounts, no server of its own, no ads and no tracking, so its developer never receives your data.</p>
+    <p>Some features send data to other services. They are off until you use them, and each one is described below.</p>
+  </div>
+
+  <h2>What is on your phone</h2>
+  <p>The app stores what you enter: accounts and balances, transactions with their notes and the names of people in loans, categories, budgets, bills, your settings, your layout, and the chat about it. Android keeps this data away from other apps.</p>
+
+  <h2 id="google">Google Drive</h2>
+  <p>You can connect your Google account to back up your records to your own Google Drive. Without that, the app doesn't use your Google account.</p>
+  <h3>What the app can access</h3>
+  <p>The app asks for one permission, <span translate="no">drive.appdata</span>. It gives access to a hidden folder in your Drive that only this app can use. The app can't see, change or delete anything else in your Drive.</p>
+  <h3>What it uses</h3>
+  <ul>
+    <li><strong>Its own backup files.</strong> It creates, lists, reads, replaces and deletes them, to back up your records and to restore them when you ask. A backup has everything you recorded and your layout. It doesn't have your API key or the chat.</li>
+    <li><strong>The name of your phone,</strong> which it saves with each backup so that you can tell several phones apart.</li>
+    <li><strong>The email address of your Google account,</strong> which it reads from Drive to show you which account is connected. It is stored only on your phone, until you turn the backup off.</li>
+  </ul>
+  <h3>Where it goes</h3>
+  <p>Backups go from your phone directly to Google over an encrypted connection. No one else receives them, including the developer. The app doesn't use Google user data for anything but this backup. It isn't sold, used for ads, or sent to an AI service. The app doesn't encrypt the files itself, and Google stores them under <a href="https://policies.google.com/privacy">its own privacy policy</a>.</p>
+  <h3>How long it is kept</h3>
+  <p>For each phone, the app keeps the files of the last 7 days on which something changed, and deletes older ones. Turning the backup off stops new ones, and leaves the files that are there. To delete them all, disconnect Expense Tracker in the settings of Google Drive, under the apps connected to it. You can take back the permission at any time in <a href="https://myaccount.google.com/connections">your Google account</a>.</p>
+  <h3>Google's rules</h3>
+  <p>Expense Tracker's use of information received from Google APIs, and its transfer to any other app, will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>AI</h2>
+  <p>You can connect an AI service with your own API key: Google Gemini, OpenRouter, or another one you choose. The service then gets:</p>
+  <ul>
+    <li>the messages you write in the chat</li>
+    <li>a line about a payment, if you tap for the AI to read it</li>
+    <li>a list of the parts the app has, your current layout, today's date and your currency</li>
+  </ul>
+  <p>It never gets your balances, your transactions, or the names of your accounts, categories and budgets, unless you write them yourself. What it does with your messages depends on its own terms. Your key is stored encrypted on your phone, and is only sent to that service.</p>
+
+  <h2>Exchange rates</h2>
+  <p>If you use more than one currency, the app downloads a public table of exchange rates from jsDelivr or Cloudflare Pages. Like any website, they see your internet address. They learn nothing about your records.</p>
+
+  <h2>Notifications of other apps</h2>
+  <p>The app can suggest payments it finds in notifications. That is off until you turn it on and allow it in Android's settings. Android's permission covers all notifications, but the app only reads those of the apps you choose, and only on your phone. It keeps only what looks like a payment, and deletes it when you save or dismiss it, or after 3 days. Nothing from a notification is sent anywhere. If you save a payment, it becomes one of your records, and is part of your backups like any other.</p>
+
+  <h2>Copies you make</h2>
+  <p>Exports, and automatic backups to a folder, go where you save them. The app doesn't encrypt them. If backup is on in Android's own settings, Google also keeps a copy of the app's data in your account, without your API key.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Clear the storage of the app or uninstall it, and everything on your phone is deleted. Copies that you made stay where they are until you delete them. For those in Google Drive, see <a href="privacy/#google">above</a>. The developer has no copy, so there is nothing to ask for.</p>
+
+  <h2>These web pages</h2>
+  <p>They use no cookies, scripts or tracking. The server they are on may log visits, as most web servers do.</p>
+
+  <h2>Changes</h2>
+  <p>If the app starts to handle data in another way, this page will say so before that version is released, with a new date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>The app is made by Farhan Djabari. For questions about it or this policy, write to <a href="mailto:farhanf@djabari-dev.my.id">farhanf@djabari-dev.my.id</a>.</p>
+</main>
+<footer>
+  <div class="narrow"><a href="./">About Expense Tracker</a></div>
+</footer>
+</body>
+</html>

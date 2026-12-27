@@ -1,0 +1,16 @@
+/* The colors of the app, from Color.kt. */
+:root {
+  --background: #EFF3F2; --line: #C5D0CD; --ink: #10211F; --muted: #50625E;
+  --link: #0E5257; --accent: #FFB938; --hero: #0C3B40; --on-hero: #F3F9F7; --muted-on-hero: #A9C8C5;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --background: #0B1413; --panel: #14201F; --line: #3C4E4B; --ink: #E6EFED; --muted: #A3B4B0; --link: #8ED5D1; --accent: #FFB938; --hero: #11454A; }
+}
+
+/* Only on this page: what a written line becomes. */
+.line { margin-top: 2rem; background: var(--panel); border-radius: 1.5rem; padding: 1.5rem; }
+.line .typed { font-size: clamp(1.25rem, 4.5vw, 1.75rem); font-weight: 600; line-height: 1.4; }
+.line dl { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 1rem 2.25rem; margin: 1.25rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.line dt { color: var(--muted); font-size: .9375rem; }
+.line dd { margin: 0; font-weight: 600; }
+@media (max-width: 44rem) { .line dl { grid-template-columns: repeat(2, 1fr); } }

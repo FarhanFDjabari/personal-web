@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The folder of this app. All links start from it. -->
+<base href="/expense-tracker/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker: an app that grows with you</title>
+<meta name="description" content="An Android expense tracker that starts with just what you need. Your records stay on your phone.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../app-pages/style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wide">
+    <div class="app"><img src="icon.svg" alt="" width="44" height="44">Expense Tracker</div>
+    <h1>An app that grows with you</h1>
+    <p>An expense tracker for Android that starts with just what you need. When you want more, say so, and the app rearranges itself around you.</p>
+  </div>
+</header>
+
+<main class="wide">
+  <section>
+    <h2>The same app, three layouts</h2>
+    <p class="muted">Start with one screen. Ask for budgets, bills or charts once you need them, and take them out again when you don't. What you recorded stays the same.</p>
+    <ul class="shots">
+      <li><img src="basic.webp" width="720" height="1390" alt="One screen with what was spent this month, a button to add an expense, and the accounts."><h3>Only what I spend</h3></li>
+      <li><img src="budgets.webp" width="720" height="1390" alt="Budgets with how much of each is left."><h3>With budgets</h3></li>
+      <li><img src="full.webp" width="720" height="1390" alt="Net worth, income and expenses, next bills and five tabs."><h3>Everything</h3></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Write it the way you'd say it</h2>
+    <p class="muted">The form fills itself in while you type, in English or Indonesian. You check it, and only Save records it.</p>
+    <div class="line">
+      <p class="typed">lunch 45k from cash yesterday</p>
+      <dl>
+        <div><dt>Amount</dt><dd>Rp 45,000</dd></div>
+        <div><dt>Category</dt><dd>Food</dd></div>
+        <div><dt>Paid from</dt><dd>Cash</dd></div>
+        <div><dt>Date</dt><dd>Yesterday</dd></div>
+        <div><dt>Notes</dt><dd>lunch</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it can do</h2>
+    <ul class="can">
+      <li><h3>Accounts and transfers</h3><p>Your bank, cash and e-wallets, in one currency or several.</p></li>
+      <li><h3>Budgets</h3><p>A limit for a month, a year or a trip, and what is left of it.</p></li>
+      <li><h3>Bills and subscriptions</h3><p>What is due and what repeats, with a reminder if you want one.</p></li>
+      <li><h3>Lent and borrowed</h3><p>Who owes whom, and what was paid back.</p></li>
+      <li><h3>Payments from notifications</h3><p>Suggested from the bank and e-wallet apps you choose, for you to check. Off until you turn it on.</p></li>
+      <li><h3>Backup in your own Google Drive</h3><p>One file per day in a hidden folder that only this app can use. You can restore it on another phone.</p></li>
+      <li><h3>Import and export</h3><p>Everything as CSV or SQLite, whenever you like.</p></li>
+      <li><h3>Layouts by chat</h3><p>Describe the screens you want to an AI, with your own API key. The app works without it, too.</p></li>
+    </ul>
+  </section>
+
+  <section class="promise">
+    <h2>Your records stay on your phone</h2>
+    <p>There is no account, no server of this app, no ads and no tracking. The app uses Google Drive only if you connect it, only for its own backups, and it sees nothing else in your Drive.</p>
+    <p><a href="privacy/">Read the privacy policy</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wide">
+    <span>A proof of concept by Farhan Djabari</span>
+    <a href="privacy/">Privacy policy</a>
+    <a href="mailto:farhanf@djabari-dev.my.id">farhanf@djabari-dev.my.id</a>
+  </div>
+</footer>
+</body>
+</html>
