@@ -18,7 +18,7 @@
   <p class="muted">For the Android app Expense Tracker (<span translate="no">dev.djabari.growingexpensetracker</span>). In effect since December 27, 2026.</p>
 
   <div class="short">
-    <p>Your records stay on your phone. The app has no accounts, no server of its own, no ads and no tracking, so its developer never receives your data.</p>
+    <p>Your records stay on your phone. The app has no accounts, no server of its own, no ads and no tracking by the app, so its developer never receives your data.</p>
     <p>Some features send data to other services. They are off until you use them, and each one is described below.</p>
   </div>
 
@@ -45,11 +45,16 @@
   <h2>AI</h2>
   <p>You can connect an AI service with your own API key: Google Gemini, OpenRouter, or another one you choose. The service then gets:</p>
   <ul>
-    <li>the messages you write in the chat</li>
+    <li>the messages you write in the chat, with the last few before them and what became of them, such as a setting that you had changed</li>
     <li>a line about a payment, if you tap for the AI to read it</li>
-    <li>a list of the parts the app has, your current layout, today's date and your currency</li>
+    <li>a list of the parts and settings the app has, your current layout, today's date and your currency</li>
   </ul>
-  <p>It never gets your balances, your transactions, or the names of your accounts, categories and budgets, unless you write them yourself. What it does with your messages depends on its own terms. Your key is stored encrypted on your phone, and is only sent to that service.</p>
+  <p>It isn't told what your other settings are. It never gets your balances, your transactions, or the names of your accounts, categories and budgets, unless you write them yourself. What it does with your messages depends on its own terms. Your key is stored encrypted on your phone, and is only sent to that service.</p>
+
+  <h2>Gemini Nano</h2>
+  <p>Some phones have Gemini Nano, an AI that Android runs on the phone itself. You can let it read your lines about payments instead of a connected AI service. What you write, and what it answers, stays on your phone.</p>
+  <p>The app uses Google's ML Kit for this. ML Kit doesn't send Google your text, but it does send data about how it is used, such as the model of your phone, identifiers, times and errors. Google uses it to maintain and improve ML Kit and to detect misuse, under its <a href="https://policies.google.com/privacy">privacy policy</a>. It may also contact Google for updates. The developer of this app doesn't receive any of it.</p>
+  <p>This is off until you turn it on in the settings, and ML Kit doesn't start before that. After you turn it off, it isn't used any more. Google's terms require you to be 18 or older to use it.</p>
 
   <h2>Exchange rates</h2>
   <p>If you use more than one currency, the app downloads a public table of exchange rates from jsDelivr or Cloudflare Pages. Like any website, they see your internet address. They learn nothing about your records.</p>
