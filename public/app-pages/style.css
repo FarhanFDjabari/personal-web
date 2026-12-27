@@ -1,0 +1,68 @@
+/* Shared by the pages of every app. An app sets its own colors in its app.css. */
+@font-face { font-family: Plex; src: url(plex_regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex; src: url(plex_semibold.ttf); font-weight: 600; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --background: #F2F2F2; --panel: #FFFFFF; --line: #D0D0D0; --ink: #1A1A1A; --muted: #5C5C5C;
+  --link: #1A4FA0; --accent: #1A4FA0; --hero: #222222; --on-hero: #FFFFFF; --muted-on-hero: #C8C8C8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --background: #121212; --panel: #1E1E1E; --line: #444444; --ink: #ECECEC; --muted: #ADADAD; --link: #A8C7FA; --accent: #A8C7FA; --hero: #2A2A2A; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 400 1.0625rem/1.6 Plex, system-ui, sans-serif; }
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.625rem; }
+h3 { font-size: 1.0625rem; line-height: 1.4; }
+p, ul { margin: 0; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+.wide { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+.muted { color: var(--muted); }
+
+/* ---------- Home ---------- */
+.hero { background: var(--hero); color: var(--on-hero); }
+.hero .wide { padding-block: 3rem 4rem; }
+.hero .app { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+.hero .app img { width: 2.75rem; border-radius: .75rem; box-shadow: 0 0 0 1px rgb(255 255 255 / .22); }
+.hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.05; letter-spacing: -.02em; max-width: 12ch; margin-top: 3.5rem; }
+.hero p { margin-top: 1.25rem; max-width: 34rem; font-size: 1.1875rem; color: var(--muted-on-hero); }
+main > section { padding-block: 4rem 0; }
+main > section > p { margin-top: .75rem; max-width: 40rem; }
+
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; align-items: end; }
+.shots img { width: 100%; border-radius: 1.25rem; border: 1px solid var(--line); }
+.shots h3 { margin-top: 1rem; }
+
+.can { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem 3rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.can p { color: var(--muted); }
+.promise { margin-top: 4rem; background: var(--panel); border-radius: 1.5rem; padding: 2rem; }
+.promise p { margin-top: .75rem; max-width: 42rem; }
+
+footer { margin-top: 4rem; border-top: 1px solid var(--line); }
+footer > div { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1.75rem 2.5rem; color: var(--muted); font-size: .9375rem; }
+
+/* ---------- Privacy policy ---------- */
+.narrow { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
+.policy { padding-top: 1.75rem; }
+.policy .back { display: inline-flex; align-items: center; gap: .625rem; font-weight: 600; text-decoration: none; }
+.policy .back img { width: 2rem; border-radius: .5rem; }
+.policy h1 { font-size: clamp(2rem, 7vw, 2.75rem); margin-top: 2.5rem; }
+.policy h2 { font-size: 1.375rem; margin-top: 3rem; }
+.policy h3 { margin-top: 1.5rem; }
+.policy p, .policy ul { margin-top: .75rem; }
+.policy ul { padding-left: 1.25rem; }
+.policy li + li { margin-top: .375rem; }
+.policy .short { background: var(--panel); border-radius: 1.5rem; padding: 1.25rem 1.5rem; margin-top: 1.75rem; }
+.policy .short p:first-child { margin-top: 0; }
+
+@media (max-width: 44rem) {
+  .hero .wide { padding-block: 2rem 3rem; }
+  .hero h1 { margin-top: 2.5rem; }
+  /* Swiped instead of side by side. */
+  .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .shots li { scroll-snap-align: start; }
+  .can { grid-template-columns: 1fr; }
+}
