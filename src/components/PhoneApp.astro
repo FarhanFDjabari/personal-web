@@ -52,8 +52,8 @@ const link = "grid h-[46px] flex-1 place-items-center rounded-full"
           ))}
         </div>
       ) : (
-        <div class="grid min-h-0 flex-1 place-items-center text-7xl font-extrabold">
-          {app.iconPath ? <Icon path={app.iconPath} class="h-28 w-28" /> : app.initials}
+        <div class="grid min-h-0 flex-1 place-items-center">
+          <Icon path={app.iconPath} class="h-28 w-28" />
         </div>
       )
     }

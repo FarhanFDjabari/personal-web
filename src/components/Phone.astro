@@ -67,10 +67,10 @@ const { locale, apps, location } = Astro.props
                 >
                   <span
                     aria-hidden="true"
-                    class="phone-icon grid h-[62px] w-[62px] place-items-center rounded-[20px] text-2xl font-extrabold shadow-[inset_0_1.5px_0_rgb(255_255_255/0.35)]"
+                    class="phone-icon grid h-[62px] w-[62px] place-items-center rounded-[20px] shadow-[inset_0_1.5px_0_rgb(255_255_255/0.35)]"
                     style={{ backgroundColor: app.color, animationDelay: `${index * ICON_STAGGER_SECONDS}s` }}
                   >
-                    {app.iconPath ? <Icon path={app.iconPath} class="h-8 w-8" /> : app.initials}
+                    <Icon path={app.iconPath} class="h-8 w-8" />
                   </span>
                   <span class="max-w-full truncate px-0.5">{app.title}</span>
                 </button>

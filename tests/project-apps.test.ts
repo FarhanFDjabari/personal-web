@@ -46,22 +46,3 @@ test("toProjectApps gives every pinned project a different color", () => {
 
   assert.equal(new Set(colors).size, repos.length)
 })
-
-test("toProjectApps picks an icon from the project topics", () => {
-  const [app] = toProjectApps([createRepo({ title: "Thing", topics: ["bluetooth-le"] })])
-
-  assert.ok(app.iconPath)
-})
-
-test("toProjectApps falls back to initials when no icon matches", () => {
-  const [camelCase, dashed, single] = toProjectApps([
-    createRepo({ title: "WorkQuotes", githubUrl: "https://github.com/user/a" }),
-    createRepo({ title: "kalm-app", githubUrl: "https://github.com/user/b" }),
-    createRepo({ title: "Publico", githubUrl: "https://github.com/user/c" }),
-  ])
-
-  assert.equal(camelCase.iconPath, null)
-  assert.equal(camelCase.initials, "WQ")
-  assert.equal(dashed.initials, "KA")
-  assert.equal(single.initials, "PU")
-})
