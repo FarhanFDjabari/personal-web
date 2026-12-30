@@ -1,3 +1,5 @@
+import { getJakartaMinutes, getSkyStyle, jakartaTime } from "@/lib/sky"
+
 const CLOCK_REFRESH_MS = 10_000
 const MAX_TILT_X = 12
 const MAX_TILT_Y = 8
@@ -68,8 +70,12 @@ function setUpApps(phone: HTMLElement) {
 
 function setUpClock(phone: HTMLElement) {
   const clock = phone.querySelector("[data-clock]")!
-  const format = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })
-  const update = () => (clock.textContent = format.format(new Date()))
+  const home = phone.querySelector<HTMLElement>("[data-phone-home]")!
+  const update = () => {
+    const now = new Date()
+    clock.textContent = jakartaTime.format(now)
+    Object.entries(getSkyStyle(getJakartaMinutes(now))).forEach(([name, value]) => home.style.setProperty(name, value))
+  }
 
   update()
   setInterval(update, CLOCK_REFRESH_MS)

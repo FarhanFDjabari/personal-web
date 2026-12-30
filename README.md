@@ -4,7 +4,7 @@ A modern, responsive personal portfolio website built with Astro, featuring dyna
 
 ## 🚀 Features
 
-- **Interactive Phone**: Pinned GitHub repositories appear as apps on a phone in the hero, each generated from the repository's own data
+- **Interactive Phone**: Pinned GitHub repositories appear as apps on a phone in the hero, each generated from the repository's own data. Its wallpaper follows the time in Jakarta, from sunrise to a starry night
 - **Dynamic Content**: Automatically fetches and displays GitHub repositories, Medium blog posts, and imported profile data
 - **Private LinkedIn Import**: Upload a LinkedIn data export ZIP from a password-protected admin page
 - **Internationalization**: English at `/` and Indonesian at `/id`, both cached as ready-made HTML
@@ -35,6 +35,7 @@ A modern, responsive personal portfolio website built with Astro, featuring dyna
 │       ├── project-icons.ts   # Picks an icon from topics, title, description or platform
 │       ├── services/          # GitHub, Medium and profile data, stored content, page rebuilds
 │       ├── model/             # Type definitions
+│       ├── sky.ts             # Wallpaper colors, sun, moon and stars for a time of day
 │       └── translations.ts    # Interface text in both languages
 ├── data/                  # Profile used when no imported profile is stored
 ├── tests/

@@ -18,14 +18,6 @@
     --band-muted: 227 100% 94%;
     --cta: 0 0% 100%;
     --cta-foreground: 229 75% 28%;
-
-    --phone-sky-top: 216 100% 83%;
-    --phone-sky-bottom: 214 100% 96%;
-    --phone-orb: 12 100% 66%;
-    --phone-far: 227 100% 68%;
-    --phone-mid: 229 75% 52%;
-    --phone-near: 230 75% 31%;
-    --phone-clock: 230 72% 21%;
   }
 
   .dark {
@@ -43,14 +35,6 @@
     --band-muted: 227 50% 81%;
     --cta: 229 100% 62%;
     --cta-foreground: 0 0% 100%;
-
-    --phone-sky-top: 231 67% 13%;
-    --phone-sky-bottom: 229 57% 39%;
-    --phone-orb: 52 45% 91%;
-    --phone-far: 230 59% 34%;
-    --phone-mid: 230 63% 25%;
-    --phone-near: 231 67% 13%;
-    --phone-clock: 0 0% 100%;
   }
 
   * {
