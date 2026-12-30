@@ -1,5 +1,6 @@
 import { getJakartaMinutes, getSkyStyle, jakartaTime } from "@/lib/sky"
 import { setUpChat } from "@/scripts/phone-chat"
+import { setUpShots } from "@/scripts/phone-shots"
 
 const CLOCK_REFRESH_MS = 10_000
 const MAX_TILT_X = 12
@@ -12,6 +13,7 @@ if (phone) {
   setUpChat(phone)
   setUpGame(phone)
   setUpApps(phone)
+  setUpShots(phone)
   setUpClock(phone)
   setUpTilt(phone)
 }

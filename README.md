@@ -60,6 +60,8 @@ Pinned repositories and Medium posts refresh every hour. To load them immediatel
 
 Each project's phone icon comes from its GitHub topics, then its title and description, then its platform. To change one, add a topic such as `finance`, `music` or `weather` to the repository. The full list is in `src/lib/project-icons.ts`.
 
+Opening a project on the phone shows the first six upright PNG, JPG or WebP images in its `README.md`. Images must be on GitHub, at least 300 pixels wide and under 2 MB. A project without any shows its languages instead.
+
 Set `GITHUB_TOKEN` to raise GitHub's rate limit and enable the fallback source for pinned repositories.
 
 ## App Pages

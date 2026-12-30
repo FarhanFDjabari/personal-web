@@ -1,0 +1,137 @@
+---
+import Icon from "@/components/Icon.astro"
+import type { Locale } from "@/lib/i18n"
+import type { ProjectApp } from "@/lib/project-apps"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  app: ProjectApp
+}
+
+const { locale, app } = Astro.props
+const t = translations[locale]
+const count = app.screenshots.length
+const getPosition = (index: number) =>
+  t["phone.screenshot"].replace("{index}", String(index + 1)).replace("{count}", String(count))
+const languages = app.languages.map(({ name, percent }) => `${name ?? t["phone.other"]} ${percent}%`).join(", ")
+const LONG_TITLE = 16
+const step = "grid h-11 w-11 place-items-center transition-opacity disabled:opacity-35"
+const link = "grid min-h-11 flex-none place-items-center rounded-full px-3.5 text-[15px] font-bold"
+---
+
+<div data-shots class="h-full">
+  <div
+    data-gallery
+    tabindex="0"
+    role="group"
+    aria-label={t["phone.screenshots"]}
+    class="flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] focus-visible:-outline-offset-4"
+  >
+    {
+      app.screenshots.map((screenshot, index) => (
+        <img
+          src={screenshot.url}
+          alt={screenshot.alt || getPosition(index)}
+          width={screenshot.width}
+          height={screenshot.height}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          class="h-full w-full flex-none snap-start object-cover object-top"
+        />
+      ))
+    }
+  </div>
+  <div
+    data-sheet
+    class="group absolute inset-x-0 bottom-0 rounded-t-[26px] bg-white text-[#161a2c] shadow-[0_-8px_24px_rgb(4_9_40/0.25)]"
+  >
+    {
+      count > 1 && (
+        <div class="absolute bottom-full left-1/2 mb-2.5 flex -translate-x-1/2 items-center rounded-full bg-[#0a0d18]/90 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.22)]">
+          <button type="button" data-previous-shot disabled aria-label={t["phone.previous"]} class={step}>
+            <Icon name="chevronLeft" class="h-5 w-5" />
+          </button>
+          <div aria-hidden="true" class="flex gap-1.5">
+            {app.screenshots.map((_, index) => (
+              <span data-dot class:list={["h-[7px] w-[7px] rounded-full", index === 0 ? "bg-white" : "bg-white/40"]} />
+            ))}
+          </div>
+          <button type="button" data-next-shot aria-label={t["phone.next"]} class={step}>
+            <Icon name="chevronLeft" class="h-5 w-5 rotate-180" />
+          </button>
+          <p data-shot-position data-template={t["phone.screenshot"]} role="status" class="sr-only">
+            {getPosition(0)}
+          </p>
+        </div>
+      )
+    }
+    <div class="flex items-center gap-0.5 pl-1 pr-3.5 pt-3">
+      <button
+        type="button"
+        data-close-app
+        aria-label={t["phone.back"]}
+        class="grid h-11 w-11 flex-none place-items-center"
+      >
+        <Icon name="chevronLeft" class="h-6 w-6" />
+      </button>
+      <button
+        type="button"
+        data-toggle-details
+        aria-expanded="false"
+        class:list={[
+          "flex min-h-11 min-w-0 flex-1 items-center gap-1 text-left font-bold leading-tight tracking-tight",
+          app.title.length > LONG_TITLE ? "text-[15px]" : "text-[17px]",
+        ]}
+      >
+        <span class="min-w-0 [overflow-wrap:anywhere]">{app.title}</span>
+        <Icon
+          name="chevronDown"
+          class="h-5 w-5 flex-none rotate-180 transition-transform duration-300 group-data-[expanded]:rotate-0"
+        />
+      </button>
+      <a
+        href={app.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[link, "bg-[var(--app)] text-white focus-visible:outline-[#161a2c]"]}
+      >
+        GitHub
+      </a>
+    </div>
+    <div
+      class="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 group-data-[expanded]:visible group-data-[expanded]:grid-rows-[1fr]"
+    >
+      <div class="min-h-0 overflow-hidden">
+        <div class="px-[18px] pt-2 text-sm font-semibold leading-snug">
+          <p class="line-clamp-5 text-[14.5px] font-normal text-[#444b63]">{app.description}</p>
+          {languages && <p class="mt-2">{t["phone.builtWith"]} {languages}</p>}
+          {app.topics.length > 0 && <p class="mt-1 truncate">{app.topics.join(", ")}</p>}
+          {app.stars > 0 && <p class="mt-1">{app.stars} {t[app.stars === 1 ? "project.star" : "project.stars"]}</p>}
+          {
+            app.liveUrl && (
+              <a
+                href={app.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[link, "mb-1 mt-3 border-2 border-current"]}
+              >
+                {t["project.live"]}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+    <button
+      type="button"
+      data-close-app
+      tabindex="-1"
+      aria-hidden="true"
+      class="grid h-7 w-full place-items-center"
+    >
+      <span class="h-1 w-[108px] rounded-full bg-current"></span>
+    </button>
+  </div>
+</div>

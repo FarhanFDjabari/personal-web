@@ -1,5 +1,6 @@
 import { findProjectIcon } from "@/lib/project-icons"
 import type { PinnedRepo } from "@/lib/services/github-repositories"
+import type { Screenshot } from "@/lib/services/readme-screenshots"
 
 export interface LanguageShare {
   /** null groups every language too small to list. */
@@ -18,6 +19,7 @@ export interface ProjectApp {
   color: string
   iconPath: string
   languages: LanguageShare[]
+  screenshots: Screenshot[]
 }
 
 const MIN_LANGUAGE_PERCENT = 5
@@ -40,6 +42,7 @@ export function toProjectApps(repos: PinnedRepo[]): ProjectApp[] {
     color: colors[index],
     iconPath: findProjectIcon(repo),
     languages: getLanguageShares(repo.languages),
+    screenshots: repo.screenshots ?? [],
   }))
 }
 
