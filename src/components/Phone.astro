@@ -2,6 +2,7 @@
 import Icon from "@/components/Icon.astro"
 import PhoneApp from "@/components/PhoneApp.astro"
 import PhoneChat from "@/components/PhoneChat.astro"
+import PhoneGame from "@/components/PhoneGame.astro"
 import type { Locale } from "@/lib/i18n"
 import type { PersonalProfile } from "@/lib/model/profile"
 import { getPhoneReplies } from "@/lib/phone-replies"
@@ -62,6 +63,16 @@ const t = translations[locale]
           <p data-clock class="h-[62px] text-[62px] font-extrabold leading-none tracking-tighter tabular-nums"></p>
           {profile.location && <p class="mt-1.5 text-[15px] font-semibold leading-tight">{profile.location}</p>}
         </div>
+        {
+          apps.length > 0 && (
+            <button
+              type="button"
+              data-open-game
+              aria-label={t["game.open"]}
+              class="absolute -left-[50px] -top-[50px] h-[100px] w-[100px] rounded-full [transform:var(--phone-orb)]"
+            />
+          )
+        }
         <div
           hidden
           data-note
@@ -104,6 +115,7 @@ const t = translations[locale]
         </ul>
       </div>
       <PhoneChat locale={locale} apps={apps} replies={getPhoneReplies(locale, profile, role, apps.length > 0)} />
+      {apps.length > 0 && <PhoneGame locale={locale} apps={apps} />}
       {apps.map((app, index) => <PhoneApp locale={locale} app={app} index={index} />)}
       <div
         aria-hidden="true"

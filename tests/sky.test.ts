@@ -22,6 +22,12 @@ test("getSkyStyle shows the sun by day and the moon and stars by night", () => {
   assert.equal(midnight["--phone-stars"], "1")
 })
 
+test("getSkyStyle points the game button at whichever of the sun and moon is up", () => {
+  assert.equal(at(12)["--phone-orb"], at(12)["--phone-sun"])
+  assert.equal(at(0)["--phone-orb"], at(0)["--phone-moon"])
+  assert.notEqual(at(12)["--phone-orb-color"], at(0)["--phone-orb-color"])
+})
+
 test("getSkyStyle continues without a jump across midnight", () => {
   const before = at(23, 59)
   const after = at(0)

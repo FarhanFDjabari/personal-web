@@ -1,0 +1,68 @@
+---
+import Icon from "@/components/Icon.astro"
+import type { Locale } from "@/lib/i18n"
+import { LIVES } from "@/lib/brick-game"
+import type { ProjectApp } from "@/lib/project-apps"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  apps: ProjectApp[]
+}
+
+const { locale, apps } = Astro.props
+const t = translations[locale]
+const projects = apps.map(({ title, color, iconPath }) => ({ title, color, iconPath }))
+const texts = {
+  cleared: t["game.cleared"],
+  lives: t["game.lives"],
+  start: t["game.start"],
+  playAgain: t["game.playAgain"],
+  found: [t["game.found"], t["game.foundText"]],
+  ready: [t["game.ready"], t["game.foundText"]],
+  won: [t["game.won"], t["game.wonText"]],
+  lost: [t["game.lost"], t["game.lostText"]],
+}
+---
+
+<section
+  hidden
+  data-game
+  data-projects={JSON.stringify(projects)}
+  data-texts={JSON.stringify(texts)}
+  aria-label={t["game.label"]}
+  class="phone-screen absolute inset-0 overflow-hidden rounded-[41px] bg-gradient-to-b from-[#121b4b] to-[#2a3a8c] text-white"
+>
+  <canvas
+    data-game-canvas
+    tabindex="0"
+    role="img"
+    aria-label={t["game.controls"]}
+    class="absolute inset-0 h-full w-full cursor-none touch-none rounded-[41px] focus-visible:-outline-offset-4"
+  >
+  </canvas>
+  <div class="pointer-events-none absolute left-1 right-5 top-[38px] flex items-center justify-between gap-2">
+    <button
+      type="button"
+      data-close-game
+      aria-label={t["phone.back"]}
+      class="pointer-events-auto grid h-11 w-11 flex-none place-items-center"
+    >
+      <Icon name="chevronLeft" class="h-6 w-6" />
+    </button>
+    <p data-game-status role="status" class="min-w-0 truncate text-[15px] font-bold">{t["game.goal"]}</p>
+    <p data-game-lives role="img" class="flex flex-none gap-[5px]">
+      {Array.from({ length: LIVES }, () => <span class="h-[11px] w-[11px] rounded-full border-2 border-white" />)}
+    </p>
+  </div>
+  <div data-game-card class="pointer-events-none absolute inset-x-5 top-[338px] text-center [text-wrap:balance]">
+    <p data-game-title class="text-2xl font-extrabold leading-tight"></p>
+    <p data-game-text class="mb-3.5 mt-1.5 text-[15px] leading-snug"></p>
+    <button
+      type="button"
+      data-game-start
+      class="press pointer-events-auto min-h-12 rounded-full bg-white px-6 font-bold text-[#121b4b]"
+    >
+    </button>
+  </div>
+</section>
