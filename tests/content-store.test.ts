@@ -37,7 +37,7 @@ test("refreshContent throws when the source fails", async () => {
   await assert.rejects(refreshContent(createSource("refresh", async () => Promise.reject(new Error("down")))))
 })
 
-test("keepKnownDetails restores languages and topics GitHub refused to send", () => {
+test("keepKnownDetails restores languages, topics and screenshots GitHub refused to send", () => {
   const known: PinnedRepo = {
     title: "App",
     description: "",
@@ -47,9 +47,12 @@ test("keepKnownDetails restores languages and topics GitHub refused to send", ()
     liveUrl: null,
     stars: 1,
     forks: 0,
+    screenshots: [{ url: "https://raw.githubusercontent.com/user/app/HEAD/a.png", alt: "", width: 720, height: 1520 }],
   }
 
-  const [repo] = keepKnownDetails([{ ...known, languages: {}, topics: [], stars: 5 }], [known])
+  const [repo] = keepKnownDetails([{ ...known, languages: {}, topics: [], stars: 5, screenshots: undefined }], [known])
+  const [emptied] = keepKnownDetails([{ ...known, screenshots: [] }], [known])
 
   assert.deepEqual(repo, { ...known, stars: 5 })
+  assert.deepEqual(emptied.screenshots, [])
 })

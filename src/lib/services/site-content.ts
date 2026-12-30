@@ -55,11 +55,12 @@ export async function refreshProjectsAndPosts() {
   }
 }
 
-/** GitHub can rate-limit the detail requests, so languages and topics loaded earlier stay in use. */
+/** GitHub can rate-limit the detail requests, so what was loaded earlier stays in use. */
 export function keepKnownDetails(repos: PinnedRepo[], previous: PinnedRepo[] = []): PinnedRepo[] {
   return repos.map((repo) => {
     const known = previous.find((item) => item.githubUrl === repo.githubUrl)
     const hasDetails = Object.keys(repo.languages).length > 0
-    return known && !hasDetails ? { ...repo, languages: known.languages, topics: known.topics } : repo
+    const details = known && !hasDetails ? { languages: known.languages, topics: known.topics } : {}
+    return { ...repo, ...details, screenshots: repo.screenshots ?? known?.screenshots }
   })
 }

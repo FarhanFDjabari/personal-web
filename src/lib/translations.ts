@@ -19,6 +19,10 @@ const en = {
   "phone.back": "Back to home screen",
   "phone.builtWith": "Built with",
   "phone.other": "Other",
+  "phone.screenshots": "Screenshots",
+  "phone.screenshot": "Screenshot {index} of {count}",
+  "phone.previous": "Previous screenshot",
+  "phone.next": "Next screenshot",
 
   "chat.from": "Message from Farhan",
   "chat.invite": "Hi, want to see what I'm working on?",
@@ -109,6 +113,10 @@ const id: Record<TranslationKey, string> = {
   "phone.back": "Kembali ke layar utama",
   "phone.builtWith": "Dibuat dengan",
   "phone.other": "Lainnya",
+  "phone.screenshots": "Tangkapan layar",
+  "phone.screenshot": "Tangkapan layar {index} dari {count}",
+  "phone.previous": "Tangkapan layar sebelumnya",
+  "phone.next": "Tangkapan layar berikutnya",
 
   "chat.from": "Pesan dari Farhan",
   "chat.invite": "Hai, mau lihat apa yang sedang saya kerjakan?",

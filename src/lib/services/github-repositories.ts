@@ -1,6 +1,6 @@
 import logger from "@/lib/logger"
-
-const FETCH_TIMEOUT_MS = 15000
+import { fetchWithTimeout } from "@/lib/services/fetch-with-timeout"
+import { getScreenshots, type Screenshot } from "@/lib/services/readme-screenshots"
 
 interface PinnedRepo {
   title: string
@@ -11,6 +11,8 @@ interface PinnedRepo {
   liveUrl: string | null
   stars: number
   forks: number
+  /** Missing when they could not be loaded. */
+  screenshots?: Screenshot[]
 }
 
 interface PinnedRepoResponse {
@@ -64,25 +66,6 @@ function githubHeaders() {
   }
 }
 
-async function fetchWithTimeout(url: string, options: RequestInit, timeoutMs = FETCH_TIMEOUT_MS): Promise<Response> {
-  const timeoutController = new AbortController()
-  const timeoutId = setTimeout(() => timeoutController.abort(), timeoutMs)
-
-  const signal = options.signal
-    ? AbortSignal.any([options.signal, timeoutController.signal])
-    : timeoutController.signal
-
-  try {
-    const response = await fetch(url, {
-      ...options,
-      signal,
-    })
-    return response
-  } finally {
-    clearTimeout(timeoutId)
-  }
-}
-
 function fallbackRepo(pinnedRepo: PinnedRepoResponse): PinnedRepo {
   return {
     title: pinnedRepo.name.charAt(0).toUpperCase() + pinnedRepo.name.slice(1),
@@ -122,40 +105,11 @@ export async function getPinnedRepositories(username: string): Promise<PinnedRep
 
   const detailedRepos = await Promise.all(
     pinnedRepos.map(async (pinnedRepo) => {
-      try {
-        const repoResponse = await fetchWithTimeout(
-          `https://api.github.com/repos/${encodeURIComponent(pinnedRepo.author)}/${encodeURIComponent(pinnedRepo.name)}`,
-          {
-            headers: githubHeaders(),
-            cache: "no-store",
-          },
-        )
-
-        if (!repoResponse.ok) {
-          logger.warn(`Failed to fetch details for ${pinnedRepo.name}`, {
-            status: repoResponse.status,
-            statusText: repoResponse.statusText,
-          })
-          return fallbackRepo(pinnedRepo)
-        }
-
-        const repoDetail: GitHubRepoDetail = await repoResponse.json()
-        const languages = await fetchRepoLanguages(repoDetail.languages_url, pinnedRepo)
-
-        return {
-          title: repoDetail.name.charAt(0).toUpperCase() + repoDetail.name.slice(1),
-          description: repoDetail.description || "No description available",
-          languages,
-          topics: repoDetail.topics,
-          githubUrl: repoDetail.html_url,
-          liveUrl: normalizeUrl(repoDetail.homepage || pinnedRepo.website),
-          stars: repoDetail.stargazers_count,
-          forks: repoDetail.forks_count,
-        }
-      } catch (error) {
-        logger.error(`Error fetching details for ${pinnedRepo.name}`, error)
-        return fallbackRepo(pinnedRepo)
-      }
+      const [details, screenshots] = await Promise.all([
+        fetchRepoDetails(pinnedRepo),
+        getScreenshots(pinnedRepo.author, pinnedRepo.name),
+      ])
+      return { ...details, screenshots }
     }),
   )
 
@@ -165,6 +119,43 @@ export async function getPinnedRepositories(username: string): Promise<PinnedRep
   })
 
   return detailedRepos
+}
+
+async function fetchRepoDetails(pinnedRepo: PinnedRepoResponse): Promise<PinnedRepo> {
+  try {
+    const repoResponse = await fetchWithTimeout(
+      `https://api.github.com/repos/${encodeURIComponent(pinnedRepo.author)}/${encodeURIComponent(pinnedRepo.name)}`,
+      {
+        headers: githubHeaders(),
+        cache: "no-store",
+      },
+    )
+
+    if (!repoResponse.ok) {
+      logger.warn(`Failed to fetch details for ${pinnedRepo.name}`, {
+        status: repoResponse.status,
+        statusText: repoResponse.statusText,
+      })
+      return fallbackRepo(pinnedRepo)
+    }
+
+    const repoDetail: GitHubRepoDetail = await repoResponse.json()
+    const languages = await fetchRepoLanguages(repoDetail.languages_url, pinnedRepo)
+
+    return {
+      title: repoDetail.name.charAt(0).toUpperCase() + repoDetail.name.slice(1),
+      description: repoDetail.description || "No description available",
+      languages,
+      topics: repoDetail.topics,
+      githubUrl: repoDetail.html_url,
+      liveUrl: normalizeUrl(repoDetail.homepage || pinnedRepo.website),
+      stars: repoDetail.stargazers_count,
+      forks: repoDetail.forks_count,
+    }
+  } catch (error) {
+    logger.error(`Error fetching details for ${pinnedRepo.name}`, error)
+    return fallbackRepo(pinnedRepo)
+  }
 }
 
 async function fetchPinnedFromBerrySauce(username: string): Promise<PinnedRepoResponse[]> {
