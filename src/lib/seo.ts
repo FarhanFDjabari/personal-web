@@ -1,7 +1,7 @@
 import { FULL_NAME, GITHUB_USERNAME, LINKS, SITE_URL } from "@/lib/constants"
 import { localePath, locales, type Locale, type PagePath } from "@/lib/i18n"
 import type { PersonalProfile } from "@/lib/model/profile"
-import { sortExperience } from "@/lib/profile-format"
+import { getCurrentCompany } from "@/lib/profile-format"
 
 const PERSON_ID = `${SITE_URL}/#person`
 
@@ -17,7 +17,7 @@ export function getAlternates(path: PagePath) {
 
 /** Tells search engines who the site is about, using the imported profile. */
 export function getHomeStructuredData(locale: Locale, profile: PersonalProfile, role: string) {
-  const employer = sortExperience(profile.experience).find((item) => !item.endDate)?.company
+  const employer = getCurrentCompany(profile.experience)
 
   return {
     "@context": "https://schema.org",
