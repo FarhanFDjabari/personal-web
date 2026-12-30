@@ -30,7 +30,14 @@ const control = "press grid h-11 w-11 place-items-center"
     {t["nav.skip"]}
   </a>
   <div class="shell flex h-16 items-center justify-between gap-6">
-    <a href={home} class="py-2 text-lg font-bold">FarhanFDjabari</a>
+    <a
+      href={home}
+      data-home-link
+      data-hidden={path === "/" ? "" : undefined}
+      class="py-2 text-lg font-bold transition-[opacity,visibility] duration-200 data-[hidden]:invisible data-[hidden]:opacity-0"
+    >
+      FarhanFDjabari
+    </a>
     <nav aria-label={t["nav.label"]} class="hidden gap-8 md:flex">
       {links.map((link) => <a href={link.href} class="py-2.5 underline-offset-8 hover:underline">{link.label}</a>)}
     </nav>

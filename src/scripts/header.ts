@@ -22,6 +22,18 @@ document.querySelector<HTMLButtonElement>("[data-theme-toggle]")?.addEventListen
   document.startViewTransition(applyTheme).finished.finally(() => delete root.dataset.themeSwitch)
 })
 
+// The hero already shows the name, so the header only does once the hero is out of view.
+const hero = document.querySelector("[data-hero]")
+
+if (hero) {
+  const header = document.querySelector("header")!
+  const homeLink = header.querySelector("[data-home-link]")!
+
+  new IntersectionObserver(([entry]) => homeLink.toggleAttribute("data-hidden", entry.isIntersecting), {
+    rootMargin: `-${header.offsetHeight}px 0px 0px`,
+  }).observe(hero)
+}
+
 const menu = document.querySelector<HTMLDetailsElement>("[data-menu]")
 
 menu?.addEventListener("click", (event) => {
