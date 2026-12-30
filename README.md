@@ -32,9 +32,9 @@ A modern, responsive personal portfolio website built with Astro, featuring dyna
 │   ├── styles/            # Theme colors and motion
 │   └── lib/
 │       ├── project-apps.ts    # Turns repositories into apps (color, icon, languages)
-│       ├── sky.ts             # Wallpaper colors, sun, moon and stars for a time of day
 │       ├── services/          # GitHub, Medium and profile data, stored content, page rebuilds
 │       ├── model/             # Type definitions
+│       ├── sky.ts             # Wallpaper colors, sun, moon and stars for a time of day
 │       └── translations.ts    # Interface text in both languages
 ├── data/                  # Profile used when no imported profile is stored
 ├── tests/
