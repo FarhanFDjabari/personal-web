@@ -8,8 +8,9 @@ const MAX_TILT_Y = 8
 const phone = document.querySelector<HTMLElement>("[data-phone]")
 
 if (phone) {
-  // First, so that opening a project closes the chat before the project takes over the screen.
+  // First, so that opening a project closes the chat or game before the project takes over the screen.
   setUpChat(phone)
+  setUpGame(phone)
   setUpApps(phone)
   setUpClock(phone)
   setUpTilt(phone)
@@ -71,6 +72,43 @@ function setUpApps(phone: HTMLElement) {
   })
 }
 
+/** The sun, or the moon at night, opens a hidden game. Its code only loads then. */
+function setUpGame(phone: HTMLElement) {
+  const opener = phone.querySelector<HTMLButtonElement>("[data-open-game]")
+  if (!opener) {
+    return
+  }
+
+  const home = phone.querySelector<HTMLElement>("[data-phone-home]")!
+  const screen = phone.querySelector<HTMLElement>("[data-game]")!
+  let stop: (() => void) | null = null
+
+  const close = () => {
+    if (!stop) {
+      return
+    }
+    stop()
+    stop = null
+    screen.hidden = true
+    home.inert = false
+    opener.focus({ preventScroll: true })
+  }
+
+  opener.addEventListener("click", async () => {
+    const { startGame } = await import("@/scripts/phone-game")
+    // Another tap may have opened something while the code was loading.
+    if (home.inert) {
+      return
+    }
+    home.inert = true
+    screen.hidden = false
+    phone.style.transform = ""
+    stop = startGame(screen, getComputedStyle(home).getPropertyValue("--phone-orb-color"), close)
+  })
+  screen.querySelector("[data-close-game]")!.addEventListener("click", close)
+  document.querySelector("[data-open-next]")?.addEventListener("click", close)
+}
+
 function setUpClock(phone: HTMLElement) {
   const clock = phone.querySelector("[data-clock]")!
   const home = phone.querySelector<HTMLElement>("[data-phone-home]")!
@@ -95,6 +133,11 @@ function setUpTilt(phone: HTMLElement) {
     (event) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
+        // The game needs a phone that stays still under the pointer.
+        if (phone.querySelector("[data-game]:not([hidden])")) {
+          phone.style.transform = ""
+          return
+        }
         const x = event.clientX / innerWidth - 0.5
         const y = event.clientY / innerHeight - 0.5
         phone.style.transform = `rotateY(${x * MAX_TILT_X}deg) rotateX(${-y * MAX_TILT_Y}deg)`

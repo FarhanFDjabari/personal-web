@@ -19,6 +19,8 @@ const LOCATION_DEPTH = 0.34
 const LIGHT_TEXT: Rgb = [255, 255, 255]
 const DARK_TEXT: Rgb = [1, 5, 24]
 
+const MOON: Rgb = [246, 241, 214]
+
 const NIGHT: SkyColors = {
   top: [7, 12, 43],
   bottom: [42, 58, 140],
@@ -89,6 +91,9 @@ export function getSkyStyle(minutes: number) {
   const hour = minutes / MINUTES_PER_HOUR
   const colors = getColors(hour)
   const nightHours = HOURS_PER_DAY - SUNSET_HOUR + SUNRISE_HOUR
+  const isDay = hour >= SUNRISE_HOUR && hour <= SUNSET_HOUR
+  const sun = getPosition((hour - SUNRISE_HOUR) / (SUNSET_HOUR - SUNRISE_HOUR))
+  const moon = getPosition(((hour + HOURS_PER_DAY - SUNSET_HOUR) % HOURS_PER_DAY) / nightHours)
 
   return {
     "--phone-sky-top": toCss(colors.top),
@@ -97,8 +102,11 @@ export function getSkyStyle(minutes: number) {
     "--phone-mid": toCss(colors.mid),
     "--phone-near": toCss(colors.near),
     "--phone-sun-color": toCss(colors.sun),
-    "--phone-sun": getPosition((hour - SUNRISE_HOUR) / (SUNSET_HOUR - SUNRISE_HOUR)),
-    "--phone-moon": getPosition(((hour + HOURS_PER_DAY - SUNSET_HOUR) % HOURS_PER_DAY) / nightHours),
+    "--phone-sun": sun,
+    "--phone-moon": moon,
+    // Whichever of the two is up.
+    "--phone-orb": isDay ? sun : moon,
+    "--phone-orb-color": toCss(isDay ? colors.sun : MOON),
     "--phone-stars": String(getStarOpacity(hour)),
     "--phone-clock": toCss(getTextColor(blend(colors.top, colors.bottom, LOCATION_DEPTH))),
   }

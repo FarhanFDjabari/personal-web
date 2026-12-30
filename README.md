@@ -4,7 +4,7 @@ A modern, responsive personal portfolio website built with Astro, featuring dyna
 
 ## 🚀 Features
 
-- **Interactive Phone**: Pinned GitHub repositories appear as apps on a phone in the hero, each generated from the repository's own data. Its wallpaper follows the time in Jakarta, from sunrise to a starry night. A message invites visitors to a chat with ready-made answers
+- **Interactive Phone**: Pinned GitHub repositories appear as apps on a phone in the hero, each generated from the repository's own data. Its wallpaper follows the time in Jakarta, from sunrise to a starry night. A message invites visitors to a chat with ready-made answers, and the sun or moon hides a small game
 - **Dynamic Content**: Automatically fetches and displays GitHub repositories, Medium blog posts, and imported profile data
 - **Private LinkedIn Import**: Upload a LinkedIn data export ZIP from a password-protected admin page
 - **Internationalization**: English at `/` and Indonesian at `/id`, both cached as ready-made HTML
