@@ -32,6 +32,7 @@ A modern, responsive personal portfolio website built with Astro, featuring dyna
 │   ├── styles/            # Theme colors and motion
 │   └── lib/
 │       ├── project-apps.ts    # Turns repositories into apps (color, icon, languages)
+│       ├── project-icons.ts   # Picks an icon from topics, title, description or platform
 │       ├── services/          # GitHub, Medium and profile data, stored content, page rebuilds
 │       ├── model/             # Type definitions
 │       └── translations.ts    # Interface text in both languages
@@ -55,6 +56,8 @@ On Vercel, uploaded data is persisted as `profile/profile.json` in Vercel Blob. 
 ## Content Updates
 
 Pinned repositories and Medium posts refresh every hour. To load them immediately, use **Refresh now** on `/admin/linkedin-import`. If GitHub or Medium is unavailable, the site keeps showing the last content it loaded.
+
+Each project's phone icon comes from its GitHub topics, then its title and description, then its platform. To change one, add a topic such as `finance`, `music` or `weather` to the repository. The full list is in `src/lib/project-icons.ts`.
 
 Set `GITHUB_TOKEN` to raise GitHub's rate limit and enable the fallback source for pinned repositories.
 
