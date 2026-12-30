@@ -1,0 +1,104 @@
+---
+import Icon from "@/components/Icon.astro"
+import type { Locale } from "@/lib/i18n"
+import type { PhoneReply } from "@/lib/phone-replies"
+import type { ProjectApp } from "@/lib/project-apps"
+import { translations } from "@/lib/translations"
+
+interface Props {
+  locale: Locale
+  apps: ProjectApp[]
+  replies: PhoneReply[]
+}
+
+const { locale, apps, replies } = Astro.props
+const t = translations[locale]
+const received = "phone-bubble max-w-[84%] self-start rounded-[20px] rounded-bl-md bg-white px-3.5 py-2.5"
+const sent = "phone-bubble max-w-[84%] self-end rounded-[20px] rounded-br-md bg-[#2145f0] px-3.5 py-2.5 text-white"
+---
+
+<section
+  hidden
+  data-chat
+  aria-label={t["chat.label"]}
+  class="phone-screen absolute inset-0 origin-[50%_32%] overflow-hidden rounded-[41px] text-[#121b4b]"
+>
+  <div class="flex h-full flex-col bg-[#eef2ff]">
+    <div class="flex h-[88px] flex-none items-end bg-[#2145f0] pb-1.5 pl-1 text-white">
+      <button type="button" data-close-chat aria-label={t["phone.back"]} class="grid h-11 w-11 place-items-center">
+        <Icon name="chevronLeft" class="h-6 w-6" />
+      </button>
+      <p class="pb-0.5 text-[17px] font-bold leading-tight">
+        Farhan
+        <span class="block text-[13px] font-normal text-[#dfe5ff]">{t["chat.automatic"]}</span>
+      </p>
+    </div>
+    <div
+      data-chat-log
+      role="log"
+      tabindex="0"
+      aria-label={t["chat.messages"]}
+      class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-3.5 text-[15px] leading-snug focus-visible:-outline-offset-4"
+    >
+      <p class={received}>{t["chat.greeting"]}</p>
+      {
+        replies.map((reply) => (
+          <>
+            <p hidden data-chat-question class={sent}>
+              {reply.question}
+            </p>
+            <div hidden data-chat-answer class={received}>
+              <p>{reply.answer}</p>
+              {reply.showsApps && (
+                <div class="mb-1 mt-2.5 grid grid-cols-[repeat(3,48px)] gap-2.5">
+                  {apps.map((app) => (
+                    <button
+                      type="button"
+                      data-chat-app
+                      aria-label={app.title}
+                      class="press grid h-12 w-12 place-items-center rounded-2xl text-white"
+                      style={{ backgroundColor: app.color }}
+                    >
+                      <Icon path={app.iconPath} class="h-[26px] w-[26px]" />
+                    </button>
+                  ))}
+                </div>
+              )}
+              {reply.links?.map((link) => (
+                <a
+                  href={link.href}
+                  target={link.href.startsWith("https") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  class="press mt-2 grid min-h-11 place-items-center rounded-full bg-[#2145f0] px-4 font-bold text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </>
+        ))
+      }
+      <div
+        hidden
+        data-chat-typing
+        aria-hidden="true"
+        class="phone-typing gap-[5px] self-start rounded-[20px] rounded-bl-md bg-white px-4 py-3.5"
+      >
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="flex flex-none flex-wrap justify-end gap-1.5 bg-white px-3 pb-[18px] pt-2.5">
+      {
+        replies.map((reply) => (
+          <button
+            type="button"
+            data-chat-ask
+            class="min-h-11 rounded-full border-[1.5px] border-current px-3.5 text-sm font-semibold text-[#2145f0]"
+          >
+            {reply.question}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

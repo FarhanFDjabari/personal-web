@@ -1,14 +1,19 @@
 ---
 import Icon from "@/components/Icon.astro"
 import PhoneApp from "@/components/PhoneApp.astro"
+import PhoneChat from "@/components/PhoneChat.astro"
 import type { Locale } from "@/lib/i18n"
+import type { PersonalProfile } from "@/lib/model/profile"
+import { getPhoneReplies } from "@/lib/phone-replies"
 import type { ProjectApp } from "@/lib/project-apps"
 import { getJakartaMinutes, getSkyStyle } from "@/lib/sky"
+import { translations } from "@/lib/translations"
 
 interface Props {
   locale: Locale
   apps: ProjectApp[]
-  location?: string
+  profile: PersonalProfile
+  role: string
 }
 
 const ICON_STAGGER_SECONDS = 0.06
@@ -22,7 +27,8 @@ const MOON_CRATERS = [
   [-12, -10, 9], [13, 8, 12], [-10, 17, 5], [12, -20, 5],
 ]
 
-const { locale, apps, location } = Astro.props
+const { locale, apps, profile, role } = Astro.props
+const t = translations[locale]
 ---
 
 <div class="mx-auto flex-none [perspective:1100px]">
@@ -54,7 +60,25 @@ const { locale, apps, location } = Astro.props
         </svg>
         <div class="absolute inset-x-5 top-14 text-[color:var(--phone-clock)]">
           <p data-clock class="h-[62px] text-[62px] font-extrabold leading-none tracking-tighter tabular-nums"></p>
-          {location && <p class="mt-1.5 text-[15px] font-semibold leading-tight">{location}</p>}
+          {profile.location && <p class="mt-1.5 text-[15px] font-semibold leading-tight">{profile.location}</p>}
+        </div>
+        <div
+          hidden
+          data-note
+          class="phone-note absolute inset-x-3 top-[158px] rounded-3xl [&:not([hidden])]:flex bg-white text-[#121b4b] shadow-[0_8px_24px_rgb(4_9_40/0.28)]"
+        >
+          <button type="button" data-open-chat class="min-w-0 flex-1 py-3.5 pl-4 text-left text-[15px] leading-snug">
+            <span class="mb-0.5 block text-[13px] font-bold text-[#2145f0]">{t["chat.from"]}</span>
+            {t["chat.invite"]}
+          </button>
+          <button
+            type="button"
+            data-dismiss-note
+            aria-label={t["chat.dismiss"]}
+            class="grid h-11 w-11 flex-none place-items-center"
+          >
+            <Icon name="close" class="h-[18px] w-[18px]" />
+          </button>
         </div>
         <ul class="absolute inset-x-1.5 top-[386px] grid grid-cols-3 gap-y-4 text-white">
           {
@@ -79,6 +103,7 @@ const { locale, apps, location } = Astro.props
           }
         </ul>
       </div>
+      <PhoneChat locale={locale} apps={apps} replies={getPhoneReplies(locale, profile, role, apps.length > 0)} />
       {apps.map((app, index) => <PhoneApp locale={locale} app={app} index={index} />)}
       <div
         aria-hidden="true"

@@ -115,6 +115,10 @@ export function sortExperience(experience: ProfileExperience[]): ProfileExperien
   return [...experience].sort((a, b) => getExperienceSortTime(b) - getExperienceSortTime(a))
 }
 
+export function getCurrentCompany(experience: ProfileExperience[]): string | undefined {
+  return sortExperience(experience).find((item) => !item.endDate)?.company
+}
+
 function getExperienceSortTime(item: { startDate?: string; endDate?: string | null }): number {
   if (!item.endDate) {
     return Number.MAX_SAFE_INTEGER

@@ -1,4 +1,5 @@
 import { getJakartaMinutes, getSkyStyle, jakartaTime } from "@/lib/sky"
+import { setUpChat } from "@/scripts/phone-chat"
 
 const CLOCK_REFRESH_MS = 10_000
 const MAX_TILT_X = 12
@@ -7,6 +8,8 @@ const MAX_TILT_Y = 8
 const phone = document.querySelector<HTMLElement>("[data-phone]")
 
 if (phone) {
+  // First, so that opening a project closes the chat before the project takes over the screen.
+  setUpChat(phone)
   setUpApps(phone)
   setUpClock(phone)
   setUpTilt(phone)
