@@ -15,7 +15,7 @@
 <main class="policy narrow">
   <a class="back" href="./"><img src="icon.svg" alt="" width="32" height="32">Expense Tracker</a>
   <h1>Privacy policy</h1>
-  <p class="muted">For the Android app Expense Tracker (<span translate="no">dev.djabari.growingexpensetracker</span>). In effect since December 30, 2026.</p>
+  <p class="muted">For the Android app Expense Tracker (<span translate="no">dev.djabari.growingexpensetracker</span>). In effect since December 31, 2026.</p>
 
   <div class="short">
     <p>Your records stay on your phone. The app has no accounts, no server of its own, no ads and no tracking by the app, so its developer receives nothing from it. The only exception is an email that you send yourself, for example to report an answer of the AI.</p>
@@ -24,6 +24,7 @@
 
   <h2>What is on your phone</h2>
   <p>The app stores what you enter: accounts and balances, transactions with their notes and the names of people in loans, categories, budgets, bills, your settings, your layout, and the chat about it. Android keeps this data away from other apps.</p>
+  <p>You can attach photos and PDFs to a transaction, such as a receipt or a salary slip. The app copies the ones you choose, and sees no other photo or file on your phone. It makes photos smaller and removes what the camera wrote into them, such as the place. Another app only gets an attachment if you share it or open it there. The AI never gets one.</p>
 
   <h2 id="google">Google Drive</h2>
   <p>You can connect your Google account to back up your records to your own Google Drive. Without that, the app doesn't use your Google account.</p>
@@ -31,7 +32,7 @@
   <p>The app asks for one permission, <span translate="no">drive.appdata</span>. It gives access to a hidden folder in your Drive that only this app can use. The app can't see, change or delete anything else in your Drive.</p>
   <h3>What it uses</h3>
   <ul>
-    <li><strong>Its own backup files.</strong> It creates, lists, reads, replaces and deletes them, to back up your records and to restore them when you ask. A backup has everything you recorded and your layout. It doesn't have your API key or the chat.</li>
+    <li><strong>Its own backup files.</strong> It creates, lists, reads, replaces and deletes them, to back up your records and to restore them when you ask. A backup has everything you recorded, your attachments and your layout. It doesn't have your API key or the chat.</li>
     <li><strong>The name of your phone,</strong> which it saves with each backup so that you can tell several phones apart.</li>
     <li><strong>The email address of your Google account,</strong> which it reads from Drive to show you which account is connected. It is stored only on your phone, until you turn the backup off.</li>
   </ul>
@@ -69,7 +70,7 @@
   <p>You can say a transaction instead of writing it. The speech service of your phone listens then, not this app, which has no permission for the microphone. That service may use the internet, under its own terms. The app only gets the text.</p>
 
   <h2>Copies you make</h2>
-  <p>Exports, and automatic backups to a folder, go where you save them. The app doesn't encrypt them. If backup is on in Android's own settings, Google also keeps a copy of the app's data in your account, without your API key.</p>
+  <p>Exports, and automatic backups to a folder, go where you save them. The app doesn't encrypt them. Backups, and the export as SQLite, have your attachments as well. If backup is on in Android's own settings, Google also keeps a copy of the app's data in your account, without your API key and without attachments.</p>
 
   <h2>Deleting your data</h2>
   <p>Clear the storage of the app or uninstall it, and everything on your phone is deleted. Copies that you made stay where they are until you delete them. For those in Google Drive, see <a href="privacy/#google">above</a>. The developer has no copy. If you sent an email, you can ask for it to be deleted.</p>
