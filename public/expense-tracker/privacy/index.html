@@ -15,7 +15,7 @@
 <main class="policy narrow">
   <a class="back" href="./"><img src="icon.svg" alt="" width="32" height="32">Expense Tracker</a>
   <h1>Privacy policy</h1>
-  <p class="muted">For the Android app Expense Tracker (<span translate="no">dev.djabari.growingexpensetracker</span>). In effect since December 31, 2026.</p>
+  <p class="muted">For the Android app Expense Tracker (<span translate="no">dev.djabari.growingexpensetracker</span>). In effect since January 2, 2027.</p>
 
   <div class="short">
     <p>Your records stay on your phone. The app has no accounts, no server of its own, no ads and no tracking by the app, so its developer receives nothing from it. The only exception is an email that you send yourself, for example to report an answer of the AI.</p>
@@ -24,7 +24,7 @@
 
   <h2>What is on your phone</h2>
   <p>The app stores what you enter: accounts and balances, transactions with their notes and the names of people in loans, categories, budgets, bills, your settings, your layout, and the chat about it. Android keeps this data away from other apps.</p>
-  <p>You can attach photos and PDFs to a transaction, such as a receipt or a salary slip. The app copies the ones you choose, and sees no other photo or file on your phone. It makes photos smaller and removes what the camera wrote into them, such as the place. Another app only gets an attachment if you share it or open it there. The AI never gets one.</p>
+  <p>You can attach photos and PDFs to a transaction, such as a receipt or a salary slip. The app copies the ones you choose, and sees no other photo or file on your phone. It makes photos smaller and removes what the camera wrote into them, such as the place. Another app only gets an attachment if you share it or open it there. No AI ever gets the file itself. What is read on a receipt is described <a href="privacy/#receipts">below</a>.</p>
 
   <h2 id="google">Google Drive</h2>
   <p>You can connect your Google account to back up your records to your own Google Drive. Without that, the app doesn't use your Google account.</p>
@@ -48,6 +48,7 @@
   <ul>
     <li>the messages you write in the chat, with the last few before them and what became of them, such as a setting that you had changed</li>
     <li>a line about a payment, if you tap for the AI to read it</li>
+    <li>the text of a receipt, if you tap for the AI to read it, but never the picture or PDF</li>
     <li>a list of the parts and settings the app has, your current layout, today's date and your currency</li>
   </ul>
   <p>It isn't told what your other settings are. It never gets your balances, your transactions, or the names of your accounts, categories and budgets, unless you write them yourself. What it does with your messages depends on its own terms. Your key is stored encrypted on your phone, and is only sent to that service.</p>
@@ -59,6 +60,11 @@
   <p>Some phones have Gemini Nano, an AI that Android runs on the phone itself. You can let it read your lines about payments instead of a connected AI service. What you write, and what it answers, stays on your phone.</p>
   <p>The app uses Google's ML Kit for this. ML Kit doesn't send Google your text, but it does send data about how it is used, such as the model of your phone, identifiers, times and errors. Google uses it to maintain and improve ML Kit and to detect misuse, under its <a href="https://policies.google.com/privacy">privacy policy</a>. It may also contact Google for updates. The developer of this app doesn't receive any of it.</p>
   <p>This is off until you turn it on in the settings, and ML Kit doesn't start before that. After you turn it off, it isn't used any more. Google's terms require you to be 18 or older to use it.</p>
+
+  <h2 id="receipts">Receipts</h2>
+  <p>You can add a transaction from a photo, picture or PDF of a receipt. The app reads the text on your phone. If Gemini Nano is on, it reads the text, too, and that stays on your phone as well.</p>
+  <p>The app uses Google's ML Kit for this, with a part that Google Play services downloads once. ML Kit doesn't send Google the picture or the text, but the same data about its use as described above. It doesn't start before you add your first receipt.</p>
+  <p>An AI service that you connected only gets the text, and only if you tap for it. The app first takes out the numbers of cards, accounts and phones and email addresses, as far as it recognizes them. The name of the shop, what you bought and the amounts are part of the text.</p>
 
   <h2>Exchange rates</h2>
   <p>If you use more than one currency, the app downloads a public table of exchange rates from jsDelivr or Cloudflare Pages. Like any website, they see your internet address. They learn nothing about your records.</p>
